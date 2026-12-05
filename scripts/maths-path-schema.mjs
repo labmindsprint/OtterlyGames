@@ -8,6 +8,27 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BANNED = /\b(IMO|SOF)\b/;
 const MAX_SENTENCE = 150;
 
+// Optional per-chapter search copy: a descriptive title and description, one worked example and 2 to 3 practice questions with answers.
+function searchProblems(where, classLabel, search, text, bad) {
+  const w = `${where}.search`;
+  if (typeof search !== 'object' || search === null || Array.isArray(search)) return bad(w, 'must be an object with title, description, example and questions');
+  for (const key of Object.keys(search)) if (!['title', 'description', 'example', 'questions'].includes(key)) bad(w, `unknown field "${key}"`);
+  // The page title gets " | Otterly Games" appended and must stay within 80 characters.
+  if (text(`${w}.title`, search.title, { min: 20, max: 60 }) && !search.title.startsWith(classLabel)) bad(`${w}.title`, `must start with the class label "${classLabel}"`);
+  if (text(`${w}.description`, search.description, { min: 80, max: 170 }) && !search.description.startsWith(classLabel)) bad(`${w}.description`, `must start with the class label "${classLabel}"`);
+  const worked = (at, item, { title = false } = {}) => {
+    if (typeof item !== 'object' || item === null) return bad(at, 'needs a question, steps and an answer');
+    if (title) text(`${at}.title`, item.title, { max: 60 });
+    text(`${at}.question`, item.question, { min: 10, max: 220 });
+    text(`${at}.answer`, item.answer, { max: 160 });
+    if (!Array.isArray(item.steps) || item.steps.length < 1 || item.steps.length > 4) bad(at, 'steps must be 1 to 4 short sentences');
+    else item.steps.forEach((step, i) => text(`${at}.steps[${i}]`, step, { max: MAX_SENTENCE }));
+  };
+  worked(`${w}.example`, search.example, { title: true });
+  if (!Array.isArray(search.questions) || search.questions.length < 2 || search.questions.length > 3) bad(w, 'needs 2 to 3 practice questions');
+  else search.questions.forEach((q, i) => worked(`${w}.questions[${i}]`, q));
+}
+
 // Returns a list of plain-language problems (empty when the data is valid). Used by the generator and the tests.
 export function dataProblems(data, { root } = {}) {
   const out = [];
@@ -81,6 +102,7 @@ export function dataProblems(data, { root } = {}) {
         text(`${where}.parents.idea`, ch.parents.idea); text(`${where}.parents.slip`, ch.parents.slip);
         if (!ch.parents.tryAtHome?.steps?.length) bad(where, 'parents.tryAtHome needs a title and steps');
       }
+      if (ch.search !== undefined) searchProblems(where, cls.label, ch.search, text, bad);
     }
   }
   return out;

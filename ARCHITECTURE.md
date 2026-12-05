@@ -289,6 +289,8 @@ honest "Lesson coming" plan instead of chapter pages.
 - **Data.** `_data\maths-path.json` is only the ordered index of class ids.
   Each class lives in `_data\maths-path\<id>.json` (chapters, outcomes,
   vocabulary, See-it screens, Try-it activities, parent guide, linked game).
+  A chapter can also supply `search` metadata, a worked example and 2-3 static
+  practice questions with worked answers; this does not change the question banks.
   `scripts\maths-path-routes.mjs` loads and joins them and owns the route rules.
 - **Validator.** `scripts\maths-path-schema.mjs` (`dataProblems`) rejects bad
   data before any page is written: text lengths, "I can ..." outcomes, 3-5
@@ -315,12 +317,13 @@ honest "Lesson coming" plan instead of chapter pages.
   page, and opens the browser print window (A4). `progress.mjs` stores progress.
   Styles are in `css\maths-path.css`; art in `images\maths-path\` is
   Blender-rendered raster (`scripts\maths-path-art\`).
-- **Redirects.** For live classes the generator emits noindex stubs for
+- **Redirects.** For live classes the generator emits instant meta-refresh stubs for
   `/learn/olympiad/`, `/learn/olympiad/<grade>/` and each
   `/learn/olympiad/<grade>/<chapter>.html`, pointing to the chapter that teaches
   it (or the class map), plus `/learn/imo-preparation.html` to
   `/learn/olympiad-style-maths-preparation.html`. The stubs are in
-  `ARCHIVE_ROUTES` and excluded from the sitemap.
+  `ARCHIVE_ROUTES` and excluded from the sitemap. They stay crawlable: the
+  instant refresh, canonical, and fallback link all point to the same destination.
 - **Question banks.** Each chapter's `source` (default `<class>/<chapter>`) is a
   Space Academy chapter, so Practise, Print and Check reuse the production
   banks and their level/plan rows. The Maths Path does not hold questions. Gaps
@@ -427,7 +430,7 @@ as well. Changing a title or URL is detected even if the item count is unchanged
 
 ### Legacy index policy
 
-Only the explicit `ARCHIVE_ROUTES` allowlist in the build gets
+Only the explicit `NOINDEX_ARCHIVE_ROUTES` allowlist in the build gets
 `<meta name="robots" content="noindex,follow">`:
 
 - `index-old-backup.html`, `index-v2-backup.html`, `index-v3-backup.html`,

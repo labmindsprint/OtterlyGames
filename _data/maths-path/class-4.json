@@ -1273,6 +1273,48 @@
         "I can choose within a budget."
       ],
       "source": "class-4/money",
+      "search": {
+        "title": "Class 4 bills and change questions with worksheet",
+        "description": "Class 4 bills and change: a worked example, practice questions with answers and a free printable worksheet with an optional answer key. Rupees and paise.",
+        "example": {
+          "title": "Meena pays for school supplies",
+          "question": "Meena buys a notebook for Rs 45.50 and a pencil box for Rs 32.75. She pays with a Rs 100 note. How much change does she get?",
+          "steps": [
+            "Line up the points and add the paise first: 50 + 75 = 125 paise, which is Rs 1 and 25 paise.",
+            "Add the rupees: 45 + 32 = 77, and 1 more rupee makes 78. The bill is Rs 78.25.",
+            "Count on from Rs 78.25 to Rs 100: 78.25 to 79 is 75 paise, and 79 to 100 is Rs 21.",
+            "Add the two jumps: Rs 21 and 75 paise is Rs 21.75."
+          ],
+          "answer": "The bill is Rs 78.25 and Meena gets Rs 21.75 change."
+        },
+        "questions": [
+          {
+            "question": "A school-shop bill has a notebook for Rs 48, a ruler for Rs 15 and a pen for Rs 27. What is the total?",
+            "steps": [
+              "Add the first two prices: 48 + 15 = 63.",
+              "Then add the pen: 63 + 27 = 90."
+            ],
+            "answer": "The total is Rs 90."
+          },
+          {
+            "question": "Pack A has 3 notebooks for Rs 66. Pack B has 5 notebooks for Rs 100. Which pack costs less per notebook?",
+            "steps": [
+              "Pack A: Rs 66 shared between 3 notebooks is Rs 22 each.",
+              "Pack B: Rs 100 shared between 5 notebooks is Rs 20 each."
+            ],
+            "answer": "Pack B costs less per notebook: Rs 20 each, which is Rs 2 less than Rs 22 in Pack A."
+          },
+          {
+            "question": "You have Rs 50. A juice costs Rs 24.50 and a biscuit pack costs Rs 18.75. Can you buy both? How much is left?",
+            "steps": [
+              "Add the prices: 24.50 + 18.75 = 43.25.",
+              "Rs 43.25 is less than Rs 50, so both fit in the budget.",
+              "Rs 50 take away Rs 43.25 leaves Rs 6.75."
+            ],
+            "answer": "Yes. You can buy both and have Rs 6.75 left."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "bill",

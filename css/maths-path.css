@@ -107,6 +107,21 @@
 .mp-parents { margin-top: var(--s-5); }
 .mp-pager { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
 
+/* Chapters with a "search" block: quick links, a worked example and static practice questions. */
+.mp-quick { margin-top: var(--s-4); }
+.mp-quick + .mp-fine { max-width: 60ch; }
+.mp-example { margin-top: var(--s-5); }
+.mp-example ol, .mp-answer ol { list-style: decimal; margin: var(--s-2) 0; padding-left: 1.4em; }
+.mp-example li, .mp-answer li { margin: var(--s-1) 0; line-height: 1.5; }
+.mp-qa-block { margin: var(--s-5) 0; }
+.mp-qa-block > h3 { margin-bottom: var(--s-2); }
+.mp-qa { list-style: decimal; margin: var(--s-3) 0; padding-left: 1.6em; }
+.mp-qa > li::marker { color: var(--amber-soft); font-weight: 800; }
+.mp-qa > li + li { margin-top: var(--s-4); }
+.mp-qa > li > .mp-prompt { margin-bottom: 0; }
+.mp-answer { margin-top: var(--s-3); }
+.mp-answer p { margin: var(--s-2) 0; }
+
 /* Check */
 .mp-check-card { background: var(--surface-2); border-radius: var(--r-md); padding: var(--s-4); }
 .mp-check-count { color: var(--amber-soft); font-weight: 700; margin: 0 0 var(--s-2); }

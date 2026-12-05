@@ -674,6 +674,48 @@
         "I can complete a reflected picture."
       ],
       "source": "class-2/geometry",
+      "search": {
+        "title": "Class 2 lines, shapes and solids worksheet with answers",
+        "description": "Class 2 lines, shapes and solids: a worked example, practice questions with answers and a free printable worksheet with an optional answer key.",
+        "example": {
+          "title": "Count the sides and corners",
+          "question": "A triangle and a rectangle are drawn side by side. How many straight sides and how many corners do the two shapes have altogether?",
+          "steps": [
+            "Touch each side once as you count, so you never count one twice.",
+            "A triangle has 3 sides and 3 corners. A rectangle has 4 sides and 4 corners.",
+            "Add the sides: 3 + 4 = 7. Add the corners: 3 + 4 = 7."
+          ],
+          "answer": "There are 7 sides and 7 corners altogether."
+        },
+        "questions": [
+          {
+            "question": "Which solid is curved all over and rolls in every direction: a cube, a cone, a sphere or a cuboid?",
+            "steps": [
+              "A cube and a cuboid have flat faces, so they slide and stack.",
+              "A cone has a pointed tip and a flat base.",
+              "A sphere is round like a ball. It is curved all over."
+            ],
+            "answer": "The sphere."
+          },
+          {
+            "question": "A gift box is shaped like a cube. How many flat faces does it have?",
+            "steps": [
+              "Count the top face and the bottom face: that is 2.",
+              "Count the faces around the sides: that is 4 more.",
+              "2 + 4 = 6."
+            ],
+            "answer": "A cube has 6 flat faces."
+          },
+          {
+            "question": "A mirror line runs down the middle between two columns of squares. 3 squares are shaded on the left of the line. How many squares are shaded once the mirror picture is complete?",
+            "steps": [
+              "Every shaded square on one side has a twin on the other side of the mirror line.",
+              "3 squares on the left and 3 twins on the right: 3 + 3 = 6."
+            ],
+            "answer": "6 squares are shaded."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "side",

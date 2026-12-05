@@ -159,8 +159,8 @@ JavaScript; manipulatives and practice are added by `js\maths-path\`.
   chapter, so practice, worksheets and checks use its question banks.
 - Progress is saved only in `localStorage` (`otterly.mathsPath.v1`): no
   accounts, cookies, analytics or ads.
-- The old `/learn/olympiad/...` pages are generated noindex redirects to the
-  matching Maths Path chapter or class map.
+- The old `/learn/olympiad/...` URLs remain crawlable instant redirects to the
+  matching Maths Path chapter or class map and are excluded from the sitemap.
 - Pages carry canonical, Open Graph/Twitter (`images\maths-path\og-maths-path.png`)
   and JSON-LD; they are in `_data\public-pages.json` and the sitemap.
 

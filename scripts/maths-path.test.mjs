@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildMathsPath, loadData, mathsPages, redirectPages, redirects, classRoute, chapterRoute } from './build-maths-path.mjs';
-import { ARCHIVE_ROUTES } from './build-site.mjs';
+import { ARCHIVE_ROUTES, htmlTokens } from './build-site.mjs';
 import { WIDGETS } from '../js/maths-path/widgets.mjs';
 import { createProgress, PASS_MARK, CHECK_LENGTH, KEY } from '../js/maths-path/progress.mjs';
 import { createMission } from '../js/space-academy/questions.mjs';
@@ -61,6 +61,28 @@ test('chapter pages keep the five steps, a no-JS lesson and a parents box', () =
   assert.match(html, /Play Clock Master/);
   assert.match(html, /worksheet-builder\.html\?activity=academy&(amp;)?grade=class-1/);
   assert.match(html, /class="mp-screen"/);
+});
+
+test('high-value entry pages link directly to the Maths Path and matching pilot lessons without JavaScript', () => {
+  const entryPoints = [
+    ['index.html', ['/learn/maths/']],
+    ['tools/calculator.html', ['/learn/maths/class-4/money/']],
+    ['tools/worksheet-builder.html', ['/learn/maths/class-4/money/', '/learn/maths/class-2/geometry/']],
+    ['blog/how-to-teach-fractions-to-kids.html', ['/learn/maths/class-3/fractions/']],
+  ];
+  for (const [file, destinations] of entryPoints) {
+    const tokens = htmlTokens(readFileSync(join(root, ...file.split('/')), 'utf8'), file);
+    const mainStart = tokens.findIndex((t) => t.kind === 'open' && t.name === 'main');
+    const mainEnd = tokens.findIndex((t) => t.kind === 'close' && t.name === 'main');
+    assert.ok(mainStart >= 0 && mainEnd > mainStart, `${file} must have main content`);
+    const links = tokens.slice(mainStart, mainEnd)
+      .filter((t) => t.kind === 'open' && t.name === 'a')
+      .map((t) => t.raw.match(/\shref="([^"#?]+)/)?.[1]);
+    for (const route of destinations) {
+      assert.ok(inventoried.has(route), `${route} is not publicly inventoried`);
+      assert.ok(links.includes(route), `${file} must link to ${route} in its main content`);
+    }
+  }
 });
 
 test('readiness copy follows the data and game links make no chapter or level promise', () => {
@@ -161,12 +183,17 @@ test('the SEO checker rejects ratings, a missing LearningResource and a missing 
   assert.ok(seoProblems(html.replace('<h1', '<h1 data-x></h1><h1'), route, origin).length);
 });
 
-test('redirect stubs are noindex archive routes kept out of the sitemap, while new pages are listed', () => {
+test('lesson redirects stay crawlable, point to the canonical target and are absent from the sitemap', () => {
   const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-  for (const { from } of redirects(data)) {
+  for (const { from, to } of redirects(data)) {
     assert.ok(ARCHIVE_ROUTES.includes(from) || ARCHIVE_ROUTES.has?.(from), from);
     assert.ok(!sitemap.includes(`${origin}${from}<`), `${from} must not be in the sitemap`);
-    assert.match(readFileSync(join(root, ...from.slice(1).split('/'), ...(from.endsWith('/') ? ['index.html'] : [])), 'utf8'), /noindex/);
+    assert.ok(sitemap.includes(`${origin}${to}<`), `${to} must be in the sitemap`);
+    const html = readFileSync(join(root, ...from.slice(1).split('/'), ...(from.endsWith('/') ? ['index.html'] : [])), 'utf8');
+    assert.doesNotMatch(html, /<meta\b[^>]*\bname="robots"/i, from);
+    assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=${to}">`), `${from} must redirect to ${to}`);
+    assert.ok(html.includes(`<link rel="canonical" href="${origin}${to}">`), `${from} must consolidate into ${to}`);
+    assert.ok(html.includes(`<a href="${to}">`), `${from} must link to ${to}`);
   }
   for (const route of mathsRoutes()) assert.ok(sitemap.includes(`<loc>${origin}${route}</loc>`), `${route} in sitemap`);
 });
@@ -231,6 +258,18 @@ test('the data validator accepts the shipped data and explains common authoring 
   ch.play = { game: 'other' };
   const problems = dataProblems(broken, { root }).join('\n');
   for (const part of ['at least 3 outcomes', 'unknown widget "nope"', 'IMO or SOF', 'needs a target object', 'play.game must be one of']) assert.ok(problems.includes(part), part);
+});
+
+test('lesson search previews reject unanswered questions and metadata for a different class', () => {
+  const broken = structuredClone(data);
+  const geometry = broken.classes.find((c) => c.id === 'class-2').chapters.find((ch) => ch.id === 'geometry');
+  geometry.search.title = 'Class 5 lines, shapes and solids worksheet';
+  delete geometry.search.questions[0].answer;
+  geometry.search.example.steps = [];
+  const problems = dataProblems(broken, { root }).join('\n');
+  assert.match(problems, /class-2\/geometry\.search\.title: must start with the class label "Class 2"/);
+  assert.match(problems, /class-2\/geometry\.search\.questions\[0\]\.answer: needs text/);
+  assert.match(problems, /class-2\/geometry\.search\.example: steps must be/);
 });
 
 test('the inventory sync keeps the committed block and the learn class picker is generated', () => {
