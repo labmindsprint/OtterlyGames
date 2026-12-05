@@ -90,6 +90,8 @@ test('readiness copy follows the data and game links make no chapter or level pr
   const learn = readFileSync(join(root, 'learn', 'index.html'), 'utf8');
   for (const text of [hub, learn]) assert.doesNotMatch(text, /Class 1 is ready now|will open one at a time|added one at a time/);
   assert.match(hub, new RegExp(`All ${data.classes.length} classes, PP1 to Class 5, are ready with 59 chapters`));
+  assert.match(hub, /open any chapter/);
+  for (const cls of live) assert.match(mathsPages(data).find((p) => p.route === classRoute(cls)).html, /open any chapter/);
   assert.match(learn, /All 7 classes, PP1 to Class 5, are ready with 59 chapters/);
   const chapters = mathsPages(data).filter((p) => /^\/learn\/maths\/[^/]+\/[^/]+\/$/.test(p.route));
   assert.equal(chapters.length, 59);

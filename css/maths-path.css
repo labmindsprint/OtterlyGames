@@ -50,7 +50,6 @@
 .mp-status[data-state="passed"] { background: #14532d; color: var(--green-soft); }
 .mp-status[data-state="started"] { background: #422006; color: var(--amber-soft); }
 .mp-status[data-state="next"] { background: var(--purple); color: #fff; }
-.mp-status[data-state="locked"] { background: var(--surface-2); color: var(--text-3); }
 .mp-status[data-state="coming"] { background: transparent; border: 1px dashed var(--line-strong); color: var(--text-2); }
 .mp-map { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
 .mp-row { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-4); align-items: start; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); }

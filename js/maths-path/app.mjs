@@ -13,7 +13,7 @@ function storageBanner() {
   banner.className = 'mp-alert mp-alert--page';
   banner.setAttribute('role', 'alert');
   banner.innerHTML = progress.problem === 'unavailable'
-    ? '<strong>Progress cannot be saved.</strong> This browser is blocking site storage, so passes and unlocked chapters will not be remembered. You can still learn and practise.'
+    ? '<strong>Progress cannot be saved.</strong> This browser is blocking site storage, so passes and printed worksheets will not be remembered. You can still open any lesson.'
     : '<strong>Some saved progress could not be read.</strong> Your results may be missing until saving works again.';
   $('#main-content')?.prepend(banner);
 }
@@ -41,8 +41,7 @@ function hubAndClass() {
     list.forEach(([chapterId, state, el], index) => {
       const prev = list[index - 1];
       if (state === 'new' && prev && prev[1] !== 'passed') {
-        el.textContent = `Pass ${prev[2].closest('[data-mp-row]')?.dataset.mpTitle ?? 'the chapter before'} first`;
-        el.dataset.state = 'locked';
+        el.textContent = 'Later in the path';
       } else if (state === 'new' && (!prev || prev[1] === 'passed') && el.closest('[data-mp-row]')?.dataset.mpLive === 'true') {
         el.textContent = 'Start here';
         el.dataset.state = 'next';

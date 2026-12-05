@@ -128,7 +128,7 @@ function hubPage(data, origin) {
   const inner = `    <header class="mp-hero">
       ${ringo('cheer', 128, 'Ringo the otter cheering')}
       <div><p class="mp-eyebrow">Otterly Maths Path</p><h1>Learn maths one small step at a time</h1>
-      <p class="mp-lead">Pick your class. Each chapter has five steps: see it, try it, practise it, print it, check it. Pass the check to move on.</p>
+      <p class="mp-lead">Pick your class. Each chapter has five steps: see it, try it, practise it, print it, check it. Follow the order or open any chapter.</p>
       <p class="mp-fine" data-mp-total>Progress is saved on this device only.</p></div>
     </header>
     <h2 class="mp-h2">All ${data.classes.length} classes, ${total} chapters</h2>
@@ -169,7 +169,7 @@ function classPage(data, cls, origin) {
   const inner = `    <header class="mp-hero">
       ${ringo(live ? 'happy' : 'think', 112)}
       <div><p class="mp-eyebrow">Maths Path &middot; ${e(cls.ages)}</p><h1>${e(cls.name)} maths</h1>
-      <p class="mp-lead">${live ? `${e(cls.blurb)} Go in order. Pass each check to open the next chapter.` : `${e(cls.blurb)} These lessons are still being written. Here is the plan.`}</p>
+      <p class="mp-lead">${live ? `${e(cls.blurb)} Start at the beginning or open any chapter for the topic you need.` : `${e(cls.blurb)} These lessons are still being written. Here is the plan.`}</p>
       ${live ? `<p class="mp-fine"><span data-mp-count="${cls.id}">0 of ${cls.chapters.length} passed</span></p>
       <p class="mp-fine">Every chapter has a free printable worksheet (step 4).${hasPaper(cls) ? ` Jump to the <a href="#paper-${cls.id}">Olympiad-style paper</a> or` : ' Or'} <a href="${GAMES['space-academy'].url}">play Space Academy</a>.</p>` : '<p class="mp-fine">Lesson coming: nothing here is playable yet.</p>'}</div>
     </header>
