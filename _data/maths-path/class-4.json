@@ -4,6 +4,10 @@
   "name": "Class 4",
   "ages": "Ages 8 to 9",
   "blurb": "Bigger numbers, area, symmetry and budgets.",
+  "search": {
+    "title": "Class 4 maths lessons and printable worksheets",
+    "description": "Class 4 maths for ages 8 to 9: bigger numbers, multiplication, fractions, area, time, money, data and reasoning. Each lesson has practice, a worksheet and a check."
+  },
   "chapters": [
     {
       "id": "numbers",
@@ -15,6 +19,46 @@
         "I can read and use Roman numerals."
       ],
       "source": "class-4/numbers",
+      "search": {
+        "title": "Class 4 place value, factors and Roman numerals",
+        "description": "Class 4 five-digit place value, comparing numbers, factors, multiples and Roman numerals. Worked example, practice answers and a printable chapter worksheet.",
+        "example": {
+          "title": "Compare two five-digit numbers",
+          "question": "Which is greater, 36,482 or 36,842? Then say what the digit 8 is worth in the greater number.",
+          "steps": [
+            "Both numbers start with 36 thousand, so compare the hundreds: 4 and 8.",
+            "8 hundreds is more than 4 hundreds, so 36,842 is greater.",
+            "In 36,842 the 8 sits in the hundreds place, so it is worth 800."
+          ],
+          "answer": "36,842 is greater, and the 8 in it is worth 800."
+        },
+        "questions": [
+          {
+            "question": "List all the factors of 20.",
+            "steps": [
+              "Look for pairs that multiply to make 20: 1 × 20, 2 × 10 and 4 × 5.",
+              "Write the numbers from the pairs in order, smallest first."
+            ],
+            "answer": "The factors of 20 are 1, 2, 4, 5, 10 and 20."
+          },
+          {
+            "question": "Which of these numbers are multiples of 6: 18, 22, 30 or 46?",
+            "steps": [
+              "Count in 6s: 6, 12, 18, 24, 30, 36, 42, 48.",
+              "18 and 30 are in the count. 22 and 46 are not."
+            ],
+            "answer": "18 and 30 are multiples of 6."
+          },
+          {
+            "question": "Write 36 in Roman numerals.",
+            "steps": [
+              "Split 36 into 30 and 6.",
+              "30 is XXX and 6 is VI, so put them together."
+            ],
+            "answer": "36 is XXXVI."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "place value",
@@ -305,6 +349,46 @@
         "I can solve a linked story or missing digit."
       ],
       "source": "class-4/operations",
+      "search": {
+        "title": "Class 4 multiplication, division and remainders",
+        "description": "Class 4 multiplication and division: split numbers to multiply, share into equal groups and decide what a remainder means. Includes practice answers and a worksheet.",
+        "example": {
+          "title": "Multiply a two-digit number",
+          "question": "A shelf holds 36 books. How many books are on 4 shelves?",
+          "steps": [
+            "Split 36 into 30 and 6.",
+            "Multiply each part by 4: 30 × 4 = 120 and 6 × 4 = 24.",
+            "Add the two parts: 120 + 24 = 144."
+          ],
+          "answer": "4 shelves hold 144 books."
+        },
+        "questions": [
+          {
+            "question": "62 pencils are packed into boxes of 8. How many full boxes can be packed, and how many pencils are left over?",
+            "steps": [
+              "Find the biggest multiple of 8 that fits in 62: 7 × 8 = 56.",
+              "Take it away: 62 − 56 = 6 pencils are left over."
+            ],
+            "answer": "7 full boxes, with 6 pencils left over."
+          },
+          {
+            "question": "A bus carries 40 children. How many buses are needed to take 135 children on a trip?",
+            "steps": [
+              "3 buses carry 3 × 40 = 120 children. That leaves 135 − 120 = 15 children.",
+              "Those 15 children still need a bus, so one more is needed."
+            ],
+            "answer": "4 buses are needed."
+          },
+          {
+            "question": "A number multiplied by 4 makes 148. What is the number?",
+            "steps": [
+              "Multiplying and dividing undo each other, so divide 148 by 4.",
+              "120 ÷ 4 = 30 and 28 ÷ 4 = 7, so 148 ÷ 4 = 30 + 7 = 37."
+            ],
+            "answer": "The missing number is 37."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "product",
@@ -454,6 +538,46 @@
         "I can find what is left after fraction changes."
       ],
       "source": "class-4/fractions",
+      "search": {
+        "title": "Class 4 equivalent fractions and fraction of an amount",
+        "description": "Class 4 equivalent fractions, finding a fraction of an amount and working out what is left after a change. Try the worked example, then print a chapter worksheet.",
+        "example": {
+          "title": "Show that two fractions are equivalent",
+          "question": "Do 3/4 and 6/8 show the same amount of the same whole?",
+          "steps": [
+            "Cut each quarter into 2 equal parts. The whole now has 8 equal parts.",
+            "The 3 shaded quarters become 3 × 2 = 6 shaded eighths.",
+            "The shaded amount has not changed, so 3/4 = 6/8."
+          ],
+          "answer": "Yes. 3/4 and 6/8 show the same amount."
+        },
+        "questions": [
+          {
+            "question": "What is 2/3 of 18 stickers?",
+            "steps": [
+              "Share 18 into 3 equal groups: 18 ÷ 3 = 6.",
+              "2 of the groups make 2 × 6 = 12."
+            ],
+            "answer": "2/3 of 18 stickers is 12 stickers."
+          },
+          {
+            "question": "Asha has 24 beads. She uses 1/4 of them for a necklace. How many beads are left?",
+            "steps": [
+              "1/4 of 24 is 24 ÷ 4 = 6 beads used.",
+              "24 − 6 = 18 beads are left."
+            ],
+            "answer": "18 beads are left."
+          },
+          {
+            "question": "Which fraction is equivalent to 2/5: 3/6, 4/10 or 4/8?",
+            "steps": [
+              "Cut each fifth into 2 equal parts: the whole has 10 parts and 2 × 2 = 4 are shaded.",
+              "That makes 4/10. The others do not match: 3/6 and 4/8 both equal 1/2."
+            ],
+            "answer": "4/10 is equivalent to 2/5."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "numerator",
@@ -648,6 +772,46 @@
         "I can complete a reflection or folded solid."
       ],
       "source": "class-4/geometry",
+      "search": {
+        "title": "Class 4 perimeter, area and symmetry with answers",
+        "description": "Class 4 perimeter, area in square units, missing sides and lines of symmetry. A worked rectangle example, practice answers and a printable worksheet.",
+        "example": {
+          "title": "Perimeter and area of a rug",
+          "question": "A rectangular rug is 6 m long and 4 m wide. Find its perimeter and its area.",
+          "steps": [
+            "Perimeter is the distance round the outside: 6 + 4 + 6 + 4 = 20 m.",
+            "Area counts the square metres inside: 6 × 4 = 24 square metres."
+          ],
+          "answer": "The perimeter is 20 m and the area is 24 square metres."
+        },
+        "questions": [
+          {
+            "question": "A rectangle has a perimeter of 26 cm. One side is 8 cm long. How long is each of the other two sides?",
+            "steps": [
+              "The two 8 cm sides use 8 + 8 = 16 cm.",
+              "26 − 16 = 10 cm is left for the other two sides.",
+              "Share 10 cm between 2 equal sides: 5 cm each."
+            ],
+            "answer": "Each of the other two sides is 5 cm long."
+          },
+          {
+            "question": "An L-shaped floor is made from two rectangles that do not overlap: one is 5 m by 2 m and the other is 3 m by 2 m. What is the total area?",
+            "steps": [
+              "Find each area: 5 × 2 = 10 and 3 × 2 = 6 square metres.",
+              "Add the two areas: 10 + 6 = 16."
+            ],
+            "answer": "The area is 16 square metres."
+          },
+          {
+            "question": "How many lines of symmetry does a square have?",
+            "steps": [
+              "Folding through the middle of opposite sides makes matching halves. There are 2 of these lines.",
+              "Folding corner to corner along a diagonal also matches. There are 2 diagonals."
+            ],
+            "answer": "A square has 4 lines of symmetry."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "perimeter",
@@ -970,6 +1134,46 @@
         "I can use balances and temperature scales."
       ],
       "source": "class-4/measurement",
+      "search": {
+        "title": "Class 4 measurement: convert length, mass and capacity",
+        "description": "Class 4 measurement practice: read a ruler from a non-zero mark, convert metres, kilograms and litres, and solve mixed-unit problems. Printable worksheet included.",
+        "example": {
+          "title": "Add lengths in metres and centimetres",
+          "question": "One ribbon is 1 m 75 cm long and another is 2 m 50 cm long. How long are they together?",
+          "steps": [
+            "Add the metres: 1 + 2 = 3 m.",
+            "Add the centimetres: 75 + 50 = 125 cm.",
+            "125 cm is 1 m 25 cm, so 3 m + 1 m 25 cm = 4 m 25 cm."
+          ],
+          "answer": "Together the ribbons are 4 m 25 cm long."
+        },
+        "questions": [
+          {
+            "question": "A pencil lies on a ruler with one end at the 5 cm mark and the other end at the 14 cm mark. How long is the pencil?",
+            "steps": [
+              "The pencil does not start at 0, so subtract the start from the end.",
+              "14 − 5 = 9."
+            ],
+            "answer": "The pencil is 9 cm long."
+          },
+          {
+            "question": "A jug holds 2 l of juice. Meera pours out 750 ml. How many millilitres are left?",
+            "steps": [
+              "Change 2 l to millilitres: 2 × 1000 = 2000 ml.",
+              "2000 − 750 = 1250."
+            ],
+            "answer": "1250 ml are left, which is 1 l 250 ml."
+          },
+          {
+            "question": "Four identical packets of rice have a total mass of 2 kg. What is the mass of one packet in grams?",
+            "steps": [
+              "Change 2 kg to grams: 2 × 1000 = 2000 g.",
+              "Share between 4 packets: 2000 ÷ 4 = 500."
+            ],
+            "answer": "Each packet has a mass of 500 g."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "convert",
@@ -1114,6 +1318,47 @@
         "I can correct a fast or slow clock."
       ],
       "source": "class-4/time",
+      "search": {
+        "title": "Class 4 time worksheet: timetables, dates and clocks",
+        "description": "Class 4 time: find how long something lasts, read timetables and calendars, and correct fast or slow clocks. Worked example, answers and a printable worksheet.",
+        "example": {
+          "title": "How long does the class last?",
+          "question": "A drama class starts at 3:40 p.m. and ends at 5:15 p.m. How long does it last?",
+          "steps": [
+            "3:40 p.m. to 4:00 p.m. is 20 minutes.",
+            "4:00 p.m. to 5:00 p.m. is 1 hour.",
+            "5:00 p.m. to 5:15 p.m. is 15 minutes.",
+            "Add the minutes: 20 + 15 = 35, so the class lasts 1 hour 35 minutes."
+          ],
+          "answer": "The class lasts 1 hour 35 minutes."
+        },
+        "questions": [
+          {
+            "question": "A train leaves at 10:25 a.m. Rohan reaches the station at 9:50 a.m. How long must he wait?",
+            "steps": [
+              "9:50 to 10:00 is 10 minutes.",
+              "10:00 to 10:25 is 25 minutes, and 10 + 25 = 35."
+            ],
+            "answer": "He must wait 35 minutes."
+          },
+          {
+            "question": "A clock is 10 minutes fast. It shows 6:45. What is the true time?",
+            "steps": [
+              "A fast clock shows too much time, so take the gap away.",
+              "6:45 take away 10 minutes is 6:35."
+            ],
+            "answer": "The true time is 6:35."
+          },
+          {
+            "question": "The 3rd of a month is a Friday. What day of the week is the 24th of that month?",
+            "steps": [
+              "The 24th is 24 − 3 = 21 days after the 3rd.",
+              "21 days is exactly 3 weeks, so the weekday is the same."
+            ],
+            "answer": "The 24th is a Friday."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "interval",
@@ -1530,6 +1775,39 @@
         "I can compare and update survey data."
       ],
       "source": "class-4/data",
+      "search": {
+        "title": "Class 4 pictographs and bar charts with scales",
+        "description": "Class 4 data handling with pictographs, half symbols and bar chart scales. Compare results, update a survey, then print a worksheet and check the worked answers.",
+        "example": {
+          "title": "Read a pictograph with a half symbol",
+          "question": "In a pictograph, each ● stands for 4 books. Priya's row has 5 whole symbols and 1 half symbol. How many books does that show?",
+          "steps": [
+            "The key says one symbol is 4 books, so a half symbol is 2 books.",
+            "5 whole symbols make 5 × 4 = 20 books.",
+            "Add the half symbol: 20 + 2 = 22 books."
+          ],
+          "answer": "Priya's row shows 22 books."
+        },
+        "questions": [
+          {
+            "question": "A bar chart's side scale counts in tens. The cricket bar stops halfway between 20 and 30. The football bar reaches 40. How many more children chose football?",
+            "steps": [
+              "Halfway between 20 and 30 is 25, so 25 children chose cricket.",
+              "Football is 40: 40 − 25 = 15."
+            ],
+            "answer": "15 more children chose football."
+          },
+          {
+            "question": "18 pupils walk to school and 12 cycle. Then 5 of the walkers start to cycle instead. How many walk and how many cycle now?",
+            "steps": [
+              "Walkers: 18 − 5 = 13.",
+              "Cyclists: 12 + 5 = 17.",
+              "Check the total: 13 + 17 = 30, the same as 18 + 12."
+            ],
+            "answer": "13 pupils walk and 17 cycle. The total is still 30."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "scale",
@@ -1754,6 +2032,45 @@
         "I can list possible pairs without missing any."
       ],
       "source": "class-4/reasoning",
+      "search": {
+        "title": "Class 4 reasoning questions: codes, order and directions",
+        "description": "Class 4 reasoning puzzles: letter codes, dictionary order, combinations and following directions. Worked example, practice answers and a printable worksheet.",
+        "example": {
+          "title": "Write a word in a letter code",
+          "question": "In a code, each letter moves 2 steps forward in the alphabet. How is CAT written in this code?",
+          "steps": [
+            "Move each letter 2 steps forward in the alphabet.",
+            "C goes to D then E. A goes to B then C. T goes to U then V."
+          ],
+          "answer": "CAT is written ECV."
+        },
+        "questions": [
+          {
+            "question": "Put these words in dictionary order: PEN, PAN, OWL, PIN.",
+            "steps": [
+              "Compare first letters: O comes before P, so OWL is first.",
+              "PAN, PEN and PIN all start with P, so compare the second letters: A, E and I."
+            ],
+            "answer": "OWL, PAN, PEN, PIN."
+          },
+          {
+            "question": "A cafe sells 4 sandwiches and 3 juices. How many different sandwich-and-juice choices can you make?",
+            "steps": [
+              "Each sandwich can go with each of the 3 juices.",
+              "4 × 3 = 12."
+            ],
+            "answer": "There are 12 different choices."
+          },
+          {
+            "question": "A rover faces north. It turns right and moves forward 3 squares, then turns left and moves forward 2 squares. Where is it compared with its start?",
+            "steps": [
+              "Turning right from north faces east. Moving 3 squares puts the rover 3 squares east.",
+              "Turning left from east faces north. Moving 2 squares puts it 2 squares north."
+            ],
+            "answer": "It is 3 squares east and 2 squares north of its start."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "code",

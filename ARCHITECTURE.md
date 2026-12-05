@@ -32,7 +32,7 @@ sustainable advertising revenue, not extra clicks or interruptions to practice.
 | `_includes\nav.html`, `_includes\footer.html` | Canonical site navigation, skip link and footer |
 | `_data\games.json`, `scripts\site-games.mjs` | Validated Play online catalogue, game/category ordering, local cover art, content notes and ItemList metadata |
 | `_includes\arcade-games.html` | Direct-play cards for the standalone Creative Arcade hub |
-| `_data\tools.json` | Tool links, categories, ordering, descriptions and counts |
+| `_data\tools.json`, `scripts\site-tools.mjs` | Tool links, descriptions, counts and build-time catalogue grouping |
 | `_data\blogs.json` | Article links, titles, excerpts and listing order |
 | Public HTML outside generated markers | Page-specific content, tool/game logic and authored metadata |
 | `css\fonts.css`, `images\brand` | Locally hosted font and optimized brand assets |
@@ -40,7 +40,7 @@ sustainable advertising revenue, not extra clicks or interruptions to practice.
 | `js\game-catalogue.js`, `css\catalogue.css` | Progressive search/category filters and responsive, games-first discovery |
 | `css\tokens.css` | Opt-in Theme B design tokens, primitives and shared nav/footer restyle (only under `.theme-b` / `.shell-b`) |
 | `css\learn.css` | Theme B learning hub and four skill pages (`learn\*.html`), scoped to `.learn-page`; Space Academy `learn\olympiad\` keeps its own styles |
-| `css\tools.css`, `js\tools-hub.js`, `css\parents.css`, `js\parents.js` | Theme B tools hub (skill groups rendered from `_data\tools.json`), tool pages and worksheet builder (scoped to `.tools-page`; widget logic and print CSS unchanged) and the Parents page (`.parents-page`; contents list + `<details>` accordions) |
+| `css\tools.css`, `css\parents.css`, `js\parents.js` | Theme B tools hub, tool pages and worksheet builder (scoped to `.tools-page`; widget logic and print CSS unchanged) and the Parents page (`.parents-page`; contents list + `<details>` accordions) |
 | `css\home.css`, `js\home.js`, `css\game-intros.css` | Curated brand homepage (scoped to `.home-page`) with its clock/times-table mini tools, static gameplay previews and optional practice/help layouts |
 | `css\blog.css`, `js\blog.js`, `js\article.js` | Theme B blog hub (static image-led cards; topic chips are `#topic-*` anchors filtered by CSS `:target`, `blog.js` upgrades them) and articles (cover header, ~68ch measure, `<h2>` contents list collapsed on mobile by `article.js`, callouts, "Try this together" block, related guides), scoped to `.blog-page` / `.article-page`; editorial ad hooks stay in `css\web-ads.css` |
 | `css\play-hub.css`, `js\play-hub.js`, `css\pages.css` | Theme B for the Play hub (flagship tiles, "Just for fun" arcade group), game landing pages (chrome only; iframe/fullscreen geometry stays in `css\web-game.css`) and root/`apps\` pages, scoped by body classes |
@@ -289,8 +289,9 @@ honest "Lesson coming" plan instead of chapter pages.
 - **Data.** `_data\maths-path.json` is only the ordered index of class ids.
   Each class lives in `_data\maths-path\<id>.json` (chapters, outcomes,
   vocabulary, See-it screens, Try-it activities, parent guide, linked game).
-  A chapter can also supply `search` metadata, a worked example and 2-3 static
-  practice questions with worked answers; this does not change the question banks.
+  Every live class supplies `search` metadata. Every live chapter also supplies a
+  worked example and 2-3 static practice questions with worked answers. Search
+  copy must describe the topic and resources actually on the page.
   `scripts\maths-path-routes.mjs` loads and joins them and owns the route rules.
 - **Validator.** `scripts\maths-path-schema.mjs` (`dataProblems`) rejects bad
   data before any page is written: text lengths, "I can ..." outcomes, 3-5
@@ -326,7 +327,8 @@ honest "Lesson coming" plan instead of chapter pages.
   instant refresh, canonical, and fallback link all point to the same destination.
 - **Question banks.** Each chapter's `source` (default `<class>/<chapter>`) is a
   Space Academy chapter, so Practise, Print and Check reuse the production
-  banks and their level/plan rows. The Maths Path does not hold questions. Gaps
+  banks and their level/plan rows. The separately authored examples and static
+  practice do not change those banks, sheets or assessments. Gaps
   found against the syllabus are filled in the Space Academy bank3 modules
   (`js\space-academy\bank3-class-N-gaps.mjs`, built with `bank3-gap-kit.mjs`).
 - **Privacy.** Progress (passes, best score, printed sheets) is kept only in
@@ -414,17 +416,15 @@ No current-date freshness is invented. `lastmod` is omitted unless a route
 explicitly supplies a known, valid `YYYY-MM-DD` value; file mtime and article
 publication date are not treated as modification evidence.
 
-The tools and blog hubs retain JavaScript enhancement, but their complete
-noscript lists are generated from the same registries:
+The Tools hub catalogue is generated from `_data\tools.json` by
+`scripts\site-tools.mjs` into the `og:tools-catalogue` marker block. Every tool
+appears once, and the build checks that each skill jump points to a group that
+exists. Browsing and the jumps require neither JavaScript nor a registry fetch.
 
-- `og:tools-fallback:start` / `og:tools-fallback:end`
-- `og:blog-fallback:start` / `og:blog-fallback:end`
-
-For the first migration the build replaces the hub's single legacy noscript
-listing. Ambiguous/missing fallbacks fail. Generated cards use existing shared
-classes without fade-in hiding, and registry text is HTML-escaped. The Theme B
-blog hub already ships every card as static HTML, so its generated noscript copy
-is kept in the page but visually hidden (`.blog-nojs`).
+The blog hub retains `og:blog-fallback:start` / `og:blog-fallback:end` around its
+generated noscript list. It already ships its visible cards as static HTML, so
+the noscript copy is visually hidden (`.blog-nojs`). Both builds HTML-escape
+registry text.
 `data-tool-count` text and the tools hub `ItemList` count/links are regenerated
 as well. Changing a title or URL is detected even if the item count is unchanged.
 

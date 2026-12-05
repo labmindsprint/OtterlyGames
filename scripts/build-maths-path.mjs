@@ -98,8 +98,10 @@ ${inner}
 `;
 }
 
+const hasPaper = (cls) => cls.id !== 'pp1' && cls.id !== 'pp2';
+
 function paperLink(cls) {
-  if (cls.id === 'pp1' || cls.id === 'pp2') return '';
+  if (!hasPaper(cls)) return '';
   return `<section class="mp-card mp-paper" aria-labelledby="paper-${cls.id}"><h2 id="paper-${cls.id}">Olympiad-style paper</h2>` +
     `<p>When the chapters feel easy, try a mixed paper written in the style of Olympiad papers. The questions are original to Otterly, and this is not an official exam.</p>` +
     `<p class="mp-actions"><a class="mp-btn mp-btn--primary" href="${e(builder(cls.id, 'paper', 2))}">Print a ${e(cls.label)} paper</a> ` +
@@ -129,15 +131,15 @@ function hubPage(data, origin) {
       <p class="mp-lead">Pick your class. Each chapter has five steps: see it, try it, practise it, print it, check it. Pass the check to move on.</p>
       <p class="mp-fine" data-mp-total>Progress is saved on this device only.</p></div>
     </header>
+    <h2 class="mp-h2">All ${data.classes.length} classes, ${total} chapters</h2>
+    <div class="mp-classgrid">
+      ${sections}
+    </div>
     <section class="mp-card" aria-labelledby="how"><h2 id="how">How a chapter works</h2>
       <ol class="mp-stepsdemo">${STEPS.map(([, label]) => `<li>${label}</li>`).join('')}</ol>
       <p>${readiness(data).summary} We only link a lesson when it is finished.</p></section>
     <section class="mp-card" aria-labelledby="saved"><h2 id="saved">How progress is saved</h2>
-      <p>Your passes and printed sheets are saved on this device only, in your browser's local storage. There are no accounts, no cookies, no ads and no tracking. If you clear your browser data, your progress is removed. A different browser or device starts fresh.</p></section>
-    <h2 class="mp-h2">All ${data.classes.length} classes, ${total} chapters</h2>
-    <div class="mp-classgrid">
-      ${sections}
-    </div>`;
+      <p>Your passes and printed sheets are saved on this device only, in your browser's local storage. There are no accounts, no cookies, no ads and no tracking. If you clear your browser data, your progress is removed. A different browser or device starts fresh.</p></section>`;
   return shell({
     title: 'Otterly Maths Path: free maths lessons from PP1 to Class 5',
     description: `A free step-by-step maths path from PP1 to Class 5. Each chapter has short lessons, hands-on practice, a printable worksheet and a 5-question check. ${readiness(data).short}`,
@@ -168,7 +170,8 @@ function classPage(data, cls, origin) {
       ${ringo(live ? 'happy' : 'think', 112)}
       <div><p class="mp-eyebrow">Maths Path &middot; ${e(cls.ages)}</p><h1>${e(cls.name)} maths</h1>
       <p class="mp-lead">${live ? `${e(cls.blurb)} Go in order. Pass each check to open the next chapter.` : `${e(cls.blurb)} These lessons are still being written. Here is the plan.`}</p>
-      ${live ? `<p class="mp-fine"><span data-mp-count="${cls.id}">0 of ${cls.chapters.length} passed</span></p>` : '<p class="mp-fine">Lesson coming: nothing here is playable yet.</p>'}</div>
+      ${live ? `<p class="mp-fine"><span data-mp-count="${cls.id}">0 of ${cls.chapters.length} passed</span></p>
+      <p class="mp-fine">Every chapter has a free printable worksheet (step 4).${hasPaper(cls) ? ` Jump to the <a href="#paper-${cls.id}">Olympiad-style paper</a> or` : ' Or'} <a href="${GAMES['space-academy'].url}">play Space Academy</a>.</p>` : '<p class="mp-fine">Lesson coming: nothing here is playable yet.</p>'}</div>
     </header>
     <section aria-labelledby="map"><h2 id="map" class="mp-h2">${e(cls.label)} chapters in order</h2>
     <ol class="mp-map">
@@ -177,9 +180,9 @@ function classPage(data, cls, origin) {
     ${paperLink(cls)}
     <p><a href="${HUB}">&larr; All classes</a></p>`;
   return shell({
-    title: `${cls.label} maths: chapters, lessons and practice`,
+    title: live ? cls.search.title : `${cls.label} maths: chapters, lessons and practice`,
     description: live
-      ? `${cls.label} maths in ${cls.chapters.length} short chapters: ${cls.blurb} Each has lessons, hands-on practice, a printable worksheet and a 5-question check.`
+      ? cls.search.description
       : `The planned ${cls.label} maths chapters for ${cls.ages.toLowerCase()}: ${cls.blurb} Lessons are coming; practice links are listed.`,
     route: classRoute(cls), origin, kind: 'class',
     ld: [{
@@ -204,7 +207,6 @@ const steps = (list) => `<ol>${list.map((s) => `<li>${copy(s)}</li>`).join('')}<
 // Optional chapter.search copy: quick links under the lead, a worked example before See it, and static practice questions with answers.
 function searchBlocks(cls, chapter, src) {
   const search = chapter.search;
-  if (!search) return { quick: '', example: '', questions: '' };
   const quick = `<p class="mp-actions mp-quick" data-mp-quick><a class="mp-btn mp-btn--primary" href="#print-it">Printable worksheet</a> <a class="mp-btn" href="#worked-example">Worked example</a> <a class="mp-btn" href="#practice-questions">Practice questions</a></p>
       <p class="mp-fine">Free A4 worksheet. Add an answer key page for a grown-up if you like, or <a href="${e(builder(src.grade, src.chapterId, 1))}">open the full worksheet builder</a>.</p>`;
   const { example, questions } = search;
@@ -227,6 +229,10 @@ function chapterPage(data, cls, chapter, origin) {
   const index = cls.chapters.indexOf(chapter);
   const prev = cls.chapters[index - 1];
   const next = cls.chapters[index + 1];
+  const nextClass = data.classes.slice(data.classes.indexOf(cls) + 1).find((candidate) => candidate.live);
+  const finish = hasPaper(cls)
+    ? { href: `${classRoute(cls)}#paper-${cls.id}`, label: 'Olympiad-style paper' }
+    : nextClass && { href: classRoute(nextClass), label: `Explore ${nextClass.label}` };
   const guide = chapter.parents ?? CHAPTER_GUIDES[`${cls.id}/${chapter.id}`];
   if (!guide) throw new Error(`No parent guide for ${cls.id}/${chapter.id}: add "parents": { idea, slip, tryAtHome: { title, steps } } to the chapter.`);
   const src = sourceChapter(cls, chapter);
@@ -244,14 +250,14 @@ function chapterPage(data, cls, chapter, origin) {
   const inner = `    <header class="mp-hero">
       ${ringo('happy', 112)}
       <div><p class="mp-eyebrow">${e(cls.label)} &middot; Chapter ${index + 1} of ${cls.chapters.length}</p><h1>${e(chapter.title)}</h1>
-      <p class="mp-lead">${e(chapter.tagline)}</p>${found.quick ? `
-      ${found.quick}` : ''}</div>
+      <p class="mp-lead">${e(chapter.tagline)}</p>
+      ${found.quick}</div>
     </header>
     <nav class="mp-steps" aria-label="Lesson steps"><ol>${STEPS.map(([id, label]) => `<li><a href="#${id}">${label}</a></li>`).join('')}</ol></nav>
     <div data-mp-chapter data-class="${cls.id}" data-chapter="${chapter.id}" data-grade="${src.grade}"${src.chapterId !== chapter.id ? ` data-source="${src.chapterId}"` : ''}${prev ? ` data-prev="${prev.id}"` : ''}>
       ${prev ? `<p class="mp-note" data-mp-prereq hidden>This chapter works best after <a href="${chapterRoute(cls, prev)}">${e(prev.title)}</a>. You can still look around, or <a href="#check-it">jump to the check</a>.</p>` : ''}
-      <section class="mp-card mp-goals" aria-labelledby="goals"><h2 id="goals">By the end I can&hellip;</h2><ul class="mp-outcomes">${chapter.outcomes.map((o) => `<li>${e(o)}</li>`).join('')}</ul></section>${found.example ? `
-      ${found.example}` : ''}
+      <section class="mp-card mp-goals" aria-labelledby="goals"><h2 id="goals">By the end I can&hellip;</h2><ul class="mp-outcomes">${chapter.outcomes.map((o) => `<li>${e(o)}</li>`).join('')}</ul></section>
+      ${found.example}
       <section class="mp-step" id="see-it" aria-labelledby="see-h"><h2 id="see-h" tabindex="-1"><span class="mp-stepno">1</span> See it</h2>
         <div class="mp-see" data-mp-see>
         ${chapter.see.map((s, i) => screen(s, i, chapter.see.length)).join('\n        ')}
@@ -264,8 +270,8 @@ function chapterPage(data, cls, chapter, origin) {
       </section>
       <section class="mp-step" id="practise-it" aria-labelledby="prac-h"><h2 id="prac-h" tabindex="-1"><span class="mp-stepno">3</span> Practise it</h2>
         <p>Answer real practice questions right here. Pick a level, ask for a hint if you are stuck, and read why each answer is right.</p>
-        <div class="mp-practice" data-mp-practice data-grade="${src.grade}" data-source="${src.chapterId}"><p class="mp-note">Practice on this page needs JavaScript. Turn it on to answer the questions here.</p></div>${found.questions ? `
-        ${found.questions}` : ''}
+        <div class="mp-practice" data-mp-practice data-grade="${src.grade}" data-source="${src.chapterId}"><p class="mp-note">Practice on this page needs JavaScript. Turn it on to answer the questions here.</p></div>
+        ${found.questions}
         <h3>The three levels</h3>
         <ul class="mp-links">${levelLinks}</ul>
         <h3>Play it</h3><p class="mp-actions">${playLink}</p>
@@ -279,7 +285,7 @@ function chapterPage(data, cls, chapter, origin) {
       <section class="mp-step" id="check-it" aria-labelledby="check-h"><h2 id="check-h" tabindex="-1"><span class="mp-stepno">5</span> Check it</h2>
         <p>Five questions from the same question maker as Space Academy. Answer 4 or more correctly to pass.</p>
         <div class="mp-check" data-mp-check><p class="mp-note">The check needs JavaScript. Turn it on in your browser to take it.</p></div>
-        <div class="mp-card mp-next" data-mp-next hidden><p><strong>Chapter passed.</strong> ${next ? `Next: <a href="${chapterRoute(cls, next)}">${e(next.title)}</a>` : `You finished ${e(cls.label)}! Try the <a href="${classRoute(cls)}#paper-${cls.id}">Olympiad-style paper</a>.`}</p></div>
+        <div class="mp-card mp-next" data-mp-next hidden><p><strong>Chapter passed.</strong> ${next ? `Next: <a href="${chapterRoute(cls, next)}">${e(next.title)}</a>` : `You finished ${e(cls.label)}!${finish ? ` <a href="${finish.href}">${e(finish.label)}</a>.` : ''}`}</p></div>
       </section>
       <section class="mp-card mp-parents" aria-labelledby="parents-h"><h2 id="parents-h">For parents</h2>
         <h3>What your child learns</h3><p>${e(guide.idea)}</p>
@@ -290,13 +296,13 @@ function chapterPage(data, cls, chapter, origin) {
     <nav class="mp-pager" aria-label="Chapter navigation">
       ${prev ? `<a href="${chapterRoute(cls, prev)}" rel="prev">&larr; Previous: ${e(prev.title)}</a>` : '<span></span>'}
       <a href="${classRoute(cls)}">Back to ${e(cls.label)} map</a>
-      ${next ? `<a href="${chapterRoute(cls, next)}" rel="next">Next: ${e(next.title)} &rarr;</a>` : `<a href="${classRoute(cls)}#paper-${cls.id}">Olympiad-style paper &rarr;</a>`}
+      ${next ? `<a href="${chapterRoute(cls, next)}" rel="next">Next: ${e(next.title)} &rarr;</a>` : finish ? `<a href="${finish.href}">${e(finish.label)} &rarr;</a>` : ''}
     </nav>
     <script type="application/json" id="mp-activities">${JSON.stringify(chapter.try).replaceAll('<', '\\u003c')}</script>`;
   const route = chapterRoute(cls, chapter);
   return shell({
-    title: chapter.search?.title ?? `${cls.label} maths: ${chapter.title}`,
-    description: chapter.search?.description ?? [`${cls.label} ${chapter.title.toLowerCase()}: ${chapter.tagline} A short lesson, hands-on activity, practice, printable worksheet and 5-question check.`, `${cls.label} ${chapter.title.toLowerCase()}: ${chapter.tagline} Lesson, activity, practice, worksheet and check.`, `${cls.label} ${chapter.title.toLowerCase()}: ${chapter.tagline}`].find((d) => d.length <= 170),
+    title: chapter.search.title,
+    description: chapter.search.description,
     route, origin, kind: 'chapter', css: ['/css/space-academy.css'],
     ld: [{
       '@type': 'LearningResource', name: `${cls.label} maths: ${chapter.title}`, url: origin + route,

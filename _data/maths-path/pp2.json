@@ -4,6 +4,10 @@
   "name": "Pre-primary 2",
   "ages": "Ages 4 to 5",
   "blurb": "Numbers to 20, shapes and patterns.",
+  "search": {
+    "title": "PP2 maths for ages 4 to 5: numbers to 20, add, shapes",
+    "description": "PP2 maths lessons for ages 4 to 5: numbers to 20, adding and taking away, shapes, measuring, patterns, picture clues and time. Each lesson has a free worksheet."
+  },
   "live": true,
   "grade": "pp2",
   "chapters": [
@@ -17,6 +21,46 @@
         "I can compare numbers and skip-count."
       ],
       "source": "pp2/numbers",
+      "search": {
+        "title": "PP2 maths numbers to 20 worksheet with answers",
+        "description": "PP2 numbers to 20: build a ten and some ones on a ten frame, find the number between, and count in twos. Worked example, practice questions and a printable worksheet.",
+        "example": {
+          "title": "Make 14 with a ten and some ones",
+          "question": "Put 10 counters in one ten frame and 4 counters in a second frame. How many counters are there altogether?",
+          "steps": [
+            "A full ten frame holds 10 counters. That is one ten.",
+            "The second frame has 4 loose ones.",
+            "10 and 4 more makes 14."
+          ],
+          "answer": "There are 14 counters."
+        },
+        "questions": [
+          {
+            "question": "Which number is between 17 and 19?",
+            "steps": [
+              "Count on from 17: 17, 18, 19.",
+              "18 sits in the middle of 17 and 19."
+            ],
+            "answer": "18 is between 17 and 19."
+          },
+          {
+            "question": "Count in twos: 2, 4, 6, 8. What are the next two numbers?",
+            "steps": [
+              "Each hop adds 2 more.",
+              "8 and 2 more is 10. 10 and 2 more is 12."
+            ],
+            "answer": "The next two numbers are 10 and 12."
+          },
+          {
+            "question": "Which number is more: 13 or 18?",
+            "steps": [
+              "Count up from 13: 14, 15, 16, 17, 18.",
+              "18 comes later when you count up, so it is the bigger number."
+            ],
+            "answer": "18 is more than 13."
+          }
+        ]
+      },
       "vocab": [
         { "term": "ten", "meaning": "A full ten frame. 10 counters." },
         { "term": "before and after", "meaning": "Before is one less. After is one more." },
@@ -93,6 +137,37 @@
         "I can find a missing part."
       ],
       "source": "pp2/operations",
+      "search": {
+        "title": "PP2 maths add and take away worksheet to 10",
+        "description": "PP2 add and take away worksheet: join two groups, find how many are left and find a missing part with objects. Step-by-step answers and a free printable page.",
+        "example": {
+          "title": "Add cars and trucks",
+          "question": "A shelf has 5 toy cars and 3 toy trucks. How many toy vehicles are on the shelf altogether?",
+          "steps": [
+            "Joining two groups means we add: 5 and 3.",
+            "Start at 5 and count on 3 more: 6, 7, 8."
+          ],
+          "answer": "There are 8 toy vehicles."
+        },
+        "questions": [
+          {
+            "question": "There are 9 balloons. 4 balloons pop. How many balloons are left?",
+            "steps": [
+              "Popping takes balloons away, so we take away 4 from 9.",
+              "Count back 4 from 9: 8, 7, 6, 5."
+            ],
+            "answer": "5 balloons are left."
+          },
+          {
+            "question": "You need 10 stickers to fill a page. You have 6 stickers. How many more stickers do you need?",
+            "steps": [
+              "The whole is 10 and one part is 6. The other part is missing.",
+              "Count on from 6 to 10: 7, 8, 9, 10. That is 4 more."
+            ],
+            "answer": "You need 4 more stickers."
+          }
+        ]
+      },
       "vocab": [
         { "term": "add", "meaning": "Put groups together to find how many in all." },
         { "term": "take away", "meaning": "Remove some. Count what is left." },
@@ -168,6 +243,46 @@
         "I can join shapes to make a picture."
       ],
       "source": "pp2/shapes",
+      "search": {
+        "title": "PP2 maths shapes worksheet: sides, corners, solids",
+        "description": "PP2 shapes worksheet: count sides and corners of flat shapes, tell which solid things roll and join shapes into a picture. Worked example, practice questions and answers.",
+        "example": {
+          "title": "Count the sides of two triangles",
+          "question": "Two separate triangles are drawn on a card. How many straight sides do the two triangles have altogether?",
+          "steps": [
+            "Touch each side of the first triangle and count: 1, 2, 3.",
+            "The second triangle also has 3 sides.",
+            "3 and 3 make 6."
+          ],
+          "answer": "The two triangles have 6 sides altogether."
+        },
+        "questions": [
+          {
+            "question": "Which solid rolls and rolls: a ball or a box shaped like a cube?",
+            "steps": [
+              "A ball is round all over, so it rolls.",
+              "A cube has flat faces. It slides but does not roll."
+            ],
+            "answer": "The ball rolls."
+          },
+          {
+            "question": "Which flat shape has 3 sides: a circle, a triangle or a square?",
+            "steps": [
+              "A circle has no straight sides. A square has 4 sides.",
+              "A triangle has 3 sides."
+            ],
+            "answer": "The triangle has 3 sides."
+          },
+          {
+            "question": "A robot picture is made from 2 squares and 3 circles. How many shapes are in the picture altogether?",
+            "steps": [
+              "Count the squares: 2. Count the circles: 3.",
+              "Put the shapes together: 2 and 3 make 5."
+            ],
+            "answer": "The robot is made from 5 shapes."
+          }
+        ]
+      },
       "vocab": [
         { "term": "side", "meaning": "A straight edge of a flat shape." },
         { "term": "corner", "meaning": "A pointy place where two sides meet." },
@@ -263,6 +378,46 @@
         "I can compare weight and capacity."
       ],
       "source": "pp2/measurement",
+      "search": {
+        "title": "PP2 maths measuring worksheet: long, heavy and full",
+        "description": "PP2 measuring worksheet: compare longer and shorter, measure with equal blocks, and compare heavy, light, full and empty. Worked example, practice and printable page.",
+        "example": {
+          "title": "Measure a ribbon with equal blocks",
+          "question": "A ribbon is measured with equal blocks and is 7 blocks long. A pencil is 5 of the same blocks long. Which is longer, and by how many blocks?",
+          "steps": [
+            "Both are measured with the same size block, so the count is fair.",
+            "7 is more than 5, so the ribbon is longer.",
+            "Count on from 5 to 7: 6, 7. That is 2 more blocks."
+          ],
+          "answer": "The ribbon is longer by 2 blocks."
+        },
+        "questions": [
+          {
+            "question": "A brick is on one side of a balance and a balloon is on the other side. Which side goes down?",
+            "steps": [
+              "The heavier side of a balance goes down.",
+              "A brick is heavy and a balloon is light."
+            ],
+            "answer": "The brick side goes down."
+          },
+          {
+            "question": "A jug holds 5 cups of water when it is full. It has 3 cups of water in it. How many more cups fill it up?",
+            "steps": [
+              "Full is 5 cups and there are 3 cups now.",
+              "Count on from 3 to 5: 4, 5. That is 2 more cups."
+            ],
+            "answer": "2 more cups fill the jug."
+          },
+          {
+            "question": "Three straws start at the same end. Straw A is 3 blocks long, straw B is 6 blocks long and straw C is 5 blocks long. Which straw is the longest?",
+            "steps": [
+              "All three straws are measured with equal blocks.",
+              "Compare 3, 6 and 5. The biggest number is 6."
+            ],
+            "answer": "Straw B is the longest."
+          }
+        ]
+      },
       "vocab": [
         { "term": "long and short", "meaning": "Long goes further. Short is not so far." },
         { "term": "heavy and light", "meaning": "Heavy is hard to lift. Light is easy." },
@@ -365,6 +520,46 @@
         "I can spot a broken rule."
       ],
       "source": "pp2/patterns",
+      "search": {
+        "title": "PP2 maths patterns worksheet: repeat, fill the gap",
+        "description": "PP2 patterns worksheet: continue a repeating group, fill a gap, spot the picture that breaks the rule and work out a growing pattern. Worked example and answers.",
+        "example": {
+          "title": "Finish the weather pattern",
+          "question": "A weather chain goes: sun, sun, cloud, sun, sun, cloud, sun, sun. What comes next?",
+          "steps": [
+            "The group that repeats is sun, sun, cloud.",
+            "The last group so far has sun, sun, so it is not finished yet.",
+            "The cloud comes next."
+          ],
+          "answer": "A cloud comes next."
+        },
+        "questions": [
+          {
+            "question": "Beads go: red, blue, red, blue, green, blue. Which bead breaks the pattern, and what colour should it be?",
+            "steps": [
+              "The group red, blue repeats, so the beads should be red, blue, red, blue, red, blue.",
+              "The 5th bead should be red, but it is green."
+            ],
+            "answer": "The green bead breaks the pattern. It should be red."
+          },
+          {
+            "question": "A row goes: moon, star, star, moon, star, star, moon, ?, star. What picture goes at the question mark?",
+            "steps": [
+              "The group that repeats is moon, star, star.",
+              "The 7th picture is a moon, so the 8th is the first star of the next group."
+            ],
+            "answer": "A star goes at the question mark."
+          },
+          {
+            "question": "Row 1 has 2 dots, row 2 has 4 dots and row 3 has 6 dots. How many dots will row 4 have?",
+            "steps": [
+              "Each row has 2 more dots than the row before.",
+              "Row 3 has 6 dots. 6 and 2 more is 8."
+            ],
+            "answer": "Row 4 will have 8 dots."
+          }
+        ]
+      },
       "vocab": [
         { "term": "pattern", "meaning": "A group of pictures that repeats." },
         { "term": "gap", "meaning": "A missing spot in a pattern." },
@@ -459,6 +654,39 @@
         "I can follow arrows on a map."
       ],
       "source": "pp2/reasoning",
+      "search": {
+        "title": "PP2 maths reasoning worksheet: picture clues, arrows",
+        "description": "PP2 reasoning worksheet: use two clues to choose a picture, find a place in a row and follow arrows. Worked example, practice questions and answers in simple steps.",
+        "example": {
+          "title": "Use two clues to choose",
+          "question": "A red ball, a red box and a blue ball are on a table. Clue 1: it is red. Clue 2: it is round. Which one is it?",
+          "steps": [
+            "Clue 1 leaves two things: the red ball and the red box.",
+            "Clue 2 says round. A ball is round, but a box is not.",
+            "Only the red ball is red and round."
+          ],
+          "answer": "It is the red ball."
+        },
+        "questions": [
+          {
+            "question": "Five toys stand in a row from the left: duck, frog, hen, fish, bee. Which toy is 4th, and which toy is last?",
+            "steps": [
+              "Count from the left: duck is 1st, frog is 2nd, hen is 3rd and fish is 4th.",
+              "Bee comes after fish and nothing comes after bee, so bee is last."
+            ],
+            "answer": "The fish is 4th and the bee is last."
+          },
+          {
+            "question": "A robot starts in the bottom-left square of a grid with 3 rows and 3 columns. It goes up 2 squares, then right 2 squares. Where does it stop?",
+            "steps": [
+              "Up 2 squares takes it from the bottom row to the top row.",
+              "Right 2 squares takes it from the left column to the right column.",
+              "Top row and right column is the top-right corner."
+            ],
+            "answer": "The robot stops in the top-right corner."
+          }
+        ]
+      },
       "vocab": [
         { "term": "clue", "meaning": "A small hint that helps you find the answer." },
         { "term": "first, last", "meaning": "First is at the start. Last is at the end." },
@@ -542,6 +770,38 @@
         "I can put familiar months in order.",
         "I can recognise a whole hour on a clock."
       ],
+      "search": {
+        "title": "PP2 maths time worksheet: days, months and o'clock",
+        "description": "PP2 time worksheet: say the day before and after, put months in order and read a whole hour on a clock. Worked example, answers in simple steps and a free page to print.",
+        "example": {
+          "title": "Find the day before and after",
+          "question": "Today is Friday. What day is tomorrow, and what day was yesterday?",
+          "steps": [
+            "The days go in order: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+            "Tomorrow is the day after Friday, which is Saturday.",
+            "Yesterday is the day before Friday, which is Thursday."
+          ],
+          "answer": "Tomorrow is Saturday and yesterday was Thursday."
+        },
+        "questions": [
+          {
+            "question": "On a clock the long hand points to 12 and the short hand points to 7. What time is it?",
+            "steps": [
+              "The long hand on 12 means a whole hour, an o'clock time.",
+              "The short hand shows the hour. It points to 7."
+            ],
+            "answer": "It is 7 o'clock."
+          },
+          {
+            "question": "The months go January, February, March and so on. Which month comes just after June?",
+            "steps": [
+              "Say the months in order: May, June, July, August.",
+              "July comes right after June."
+            ],
+            "answer": "July comes just after June."
+          }
+        ]
+      },
       "vocab": [
         { "term": "week", "meaning": "7 days. Monday to Sunday, then it starts again." },
         { "term": "month", "meaning": "There are 12 months in a year." },

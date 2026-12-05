@@ -175,6 +175,58 @@ test('every /learn/ and Maths Path page passes the SEO rules and has a unique ti
   }
 });
 
+test('every live class and lesson exposes the authored search promise and examples in static HTML', () => {
+  const pages = new Map(mathsPages(data).map(({ route, html }) => [route, html]));
+  const decode = (value) => value.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, key) =>
+    ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' })[key]);
+  const checkMetadata = (route, search) => {
+    const html = pages.get(route);
+    assert.equal(decode(html.match(/<title>([^<]*)<\/title>/)[1]), `${search.title} | Otterly Games`, route);
+    assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), search.description, route);
+    return html;
+  };
+  for (const cls of live) {
+    checkMetadata(classRoute(cls), cls.search);
+    for (const chapter of cls.chapters) {
+      const route = chapterRoute(cls, chapter);
+      const html = decode(checkMetadata(route, chapter.search));
+      const example = html.match(/<section\b[^>]*id="worked-example"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      assert.ok(example?.includes(chapter.search.example.answer), `${route} has no worked answer`);
+      const answers = [...html.matchAll(/<details class="mp-vocab mp-answer">([\s\S]*?)<\/details>/g)];
+      assert.equal(answers.length, chapter.search.questions.length, route);
+      for (const [index, question] of chapter.search.questions.entries()) {
+        assert.ok(answers[index][1].includes(question.answer), `${route} missing the static answer to question ${index + 1}`);
+      }
+      assert.match(html, /href="#print-it">Printable worksheet/, route);
+    }
+  }
+});
+
+test('pre-primary chapters finish at the next class instead of a nonexistent practice paper', () => {
+  const pages = new Map(mathsPages(data).map(({ route, html }) => [route, html]));
+  for (const [from, to] of [['pp1', 'pp2'], ['pp2', 'class-1']]) {
+    const cls = live.find((item) => item.id === from);
+    const lesson = pages.get(chapterRoute(cls, cls.chapters.at(-1)));
+    assert.doesNotMatch(lesson, new RegExp(`#paper-${from}`));
+    const finish = [lesson.match(/<div[^>]*data-mp-next[^>]*>([\s\S]*?)<\/div>/)?.[1],
+      lesson.match(/<nav[^>]*class="mp-pager"[^>]*>([\s\S]*?)<\/nav>/)?.[1]];
+    for (const block of finish) assert.ok(block?.includes(`href="/learn/maths/${to}/"`), from);
+  }
+});
+
+test('game breadcrumbs and the About call to action point to the playable catalogue', () => {
+  assert.ok(inventoried.has('/play/'));
+  const about = readFileSync(join(root, 'about.html'), 'utf8');
+  assert.match(about, /href="\/play\/"[^>]*>Try Our Games/);
+  for (const app of ['clock-master', 'math-tank', 'otter-element', 'space-academy']) {
+    const html = readFileSync(join(root, 'apps', `${app}.html`), 'utf8');
+    assert.match(html, /href="\/play\/">Games<\/a>/, app);
+    const crumbs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(([, json]) => JSON.parse(json)).find((item) => item['@type'] === 'BreadcrumbList');
+    assert.equal(crumbs.itemListElement.find((step) => step.name === 'Games')?.item, `${origin}/play/`, app);
+  }
+});
+
 test('the SEO checker rejects ratings, a missing LearningResource and a missing canonical', () => {
   const route = '/learn/maths/class-1/numbers/';
   const html = readFileSync(join(root, 'learn', 'maths', 'class-1', 'numbers', 'index.html'), 'utf8');
@@ -212,9 +264,12 @@ test('chapter pages mount in-page Practise and Print widgets with static fallbac
 });
 
 test('the worksheet generator serves every chapter at every level and count the Print step offers', () => {
-  for (const ch of data.classes.find((c) => c.id === 'class-1').chapters) for (const level of [1, 2, 3]) for (const count of [5, 20]) {
-    const sheet = generateAcademyWorksheet({ grade: 'class-1', chapter: ch.source?.split('/')[1] ?? ch.id, level, count, seed: 'test-seed-1' });
-    assert.equal(sheet.questions.length, count);
+  for (const cls of live) for (const ch of cls.chapters) {
+    const [grade, chapter] = (ch.source ?? `${cls.id}/${ch.id}`).split('/');
+    for (const level of [1, 2, 3]) for (const count of [5, 10, 12, 20]) {
+      const sheet = generateAcademyWorksheet({ grade, chapter, level, count, seed: 'all-lessons-release' });
+      assert.equal(sheet.questions.length, count, `${grade}/${chapter} level ${level} count ${count}`);
+    }
   }
 });
 
@@ -262,11 +317,15 @@ test('the data validator accepts the shipped data and explains common authoring 
 
 test('lesson search previews reject unanswered questions and metadata for a different class', () => {
   const broken = structuredClone(data);
+  delete broken.classes.find((c) => c.id === 'pp1').search;
+  delete broken.classes.find((c) => c.id === 'pp2').chapters[0].search;
   const geometry = broken.classes.find((c) => c.id === 'class-2').chapters.find((ch) => ch.id === 'geometry');
   geometry.search.title = 'Class 5 lines, shapes and solids worksheet';
   delete geometry.search.questions[0].answer;
   geometry.search.example.steps = [];
   const problems = dataProblems(broken, { root }).join('\n');
+  assert.match(problems, /class pp1\.search: needs a title and description/);
+  assert.match(problems, /pp2\/numbers\.search: needs a title, description, worked example and practice questions/);
   assert.match(problems, /class-2\/geometry\.search\.title: must start with the class label "Class 2"/);
   assert.match(problems, /class-2\/geometry\.search\.questions\[0\]\.answer: needs text/);
   assert.match(problems, /class-2\/geometry\.search\.example: steps must be/);

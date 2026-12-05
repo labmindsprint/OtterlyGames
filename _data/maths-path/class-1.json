@@ -4,6 +4,10 @@
   "name": "Class 1",
   "ages": "Ages 5 to 6",
   "blurb": "Numbers to 100, adding, shapes, time and money.",
+  "search": {
+    "title": "Class 1 maths for ages 5 to 6: tens and ones, time, money",
+    "description": "Class 1 maths lessons for ages 5 to 6: tens and ones, adding and subtracting, patterns, shapes, measuring, time, money and reasoning. Each lesson has a free worksheet."
+  },
   "live": true,
   "grade": "class-1",
   "chapters": [
@@ -16,6 +20,46 @@
         "I can match a number to its name.",
         "I can compare and order two-digit numbers."
       ],
+      "search": {
+        "title": "Class 1 tens and ones worksheet with answers",
+        "description": "Class 1 maths tens and ones: build two-digit numbers to 100, read names like thirty-four and compare numbers. Worked example, practice questions and a free worksheet.",
+        "example": {
+          "title": "Read a number made of tens and ones",
+          "question": "Eva has 5 sticks of ten cubes and 6 single cubes. What number is that, and how do we say it?",
+          "steps": [
+            "Each stick is 1 ten, so 5 sticks are 5 tens, or 50.",
+            "The 6 single cubes are 6 ones.",
+            "50 and 6 make 56. We say fifty-six."
+          ],
+          "answer": "The number is 56, said fifty-six."
+        },
+        "questions": [
+          {
+            "question": "Write 72 as tens and ones.",
+            "steps": [
+              "72 has two digits. The first digit, 7, tells the tens.",
+              "The second digit, 2, tells the ones."
+            ],
+            "answer": "72 is 7 tens and 2 ones."
+          },
+          {
+            "question": "Which number is bigger: 48 or 53?",
+            "steps": [
+              "Look at the tens first. 48 has 4 tens and 53 has 5 tens.",
+              "5 tens is more than 4 tens, so the ones do not matter here."
+            ],
+            "answer": "53 is bigger than 48."
+          },
+          {
+            "question": "Which number is thirty-eight?",
+            "steps": [
+              "Thirty means 3 tens. Eight means 8 ones.",
+              "3 tens and 8 ones is written 38."
+            ],
+            "answer": "Thirty-eight is written 38."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "ones",
@@ -145,6 +189,46 @@
         "I can find a missing part.",
         "I can check related number facts."
       ],
+      "search": {
+        "title": "Class 1 addition and subtraction worksheet with answers",
+        "description": "Class 1 maths addition and subtraction: solve add and take-away stories, find a missing part and check with related facts. Worked example, practice and a free worksheet.",
+        "example": {
+          "title": "Find the missing part of a sticker story",
+          "question": "Mia has 14 stickers. 8 are stars and the rest are hearts. How many hearts does she have?",
+          "steps": [
+            "The whole is 14 and one part is 8. The other part is missing.",
+            "Take away to find it: 14 − 8 = 6.",
+            "Check by adding the parts: 8 + 6 = 14."
+          ],
+          "answer": "Mia has 6 hearts."
+        },
+        "questions": [
+          {
+            "question": "There are 8 ducks on a pond. 5 more ducks arrive. How many ducks are on the pond now?",
+            "steps": [
+              "More arriving means join the groups: 8 + 5.",
+              "Make a ten first: 8 + 2 = 10. Then add the 3 that are left: 10 + 3 = 13."
+            ],
+            "answer": "There are 13 ducks on the pond."
+          },
+          {
+            "question": "A basket has 15 apples. 9 apples are taken out. How many apples are left?",
+            "steps": [
+              "Taking out means take away: 15 − 9.",
+              "Take away 5 to reach 10, then 4 more: 10 − 4 = 6."
+            ],
+            "answer": "6 apples are left."
+          },
+          {
+            "question": "7 + 6 = 13. Write a take-away fact that uses the same three numbers.",
+            "steps": [
+              "In an add fact the whole is the biggest number, 13.",
+              "Take one part from the whole to find the other: 13 − 6 = 7."
+            ],
+            "answer": "13 − 6 = 7. Another good answer is 13 − 7 = 6."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "add",
@@ -287,6 +371,46 @@
         "I can continue a growing pattern.",
         "I can find a missing number or letter."
       ],
+      "search": {
+        "title": "Class 1 maths patterns worksheet: repeating and growing",
+        "description": "Class 1 patterns worksheet: find the repeat unit, fill a missing bead, skip count in twos and continue a growing pattern. Worked example, practice and answers.",
+        "example": {
+          "title": "Find the missing bead",
+          "question": "A string of beads goes: pink, pink, black, pink, pink, black, pink, ?, black. What colour is the missing bead?",
+          "steps": [
+            "The repeat unit is pink, pink, black.",
+            "The 7th bead is pink, which starts the unit again.",
+            "The unit needs a second pink next, before the black."
+          ],
+          "answer": "The missing bead is pink."
+        },
+        "questions": [
+          {
+            "question": "Count in twos: 12, 14, 16, ?, 20. What number is missing?",
+            "steps": [
+              "Each number is 2 more than the one before.",
+              "16 + 2 = 18. Check: 18 + 2 = 20."
+            ],
+            "answer": "The missing number is 18."
+          },
+          {
+            "question": "Stage 1 has 2 tiles, stage 2 has 4 tiles and stage 3 has 6 tiles. How many tiles will stage 5 have?",
+            "steps": [
+              "Each stage adds 2 more tiles.",
+              "Stage 4 is 6 + 2 = 8. Stage 5 is 8 + 2 = 10."
+            ],
+            "answer": "Stage 5 will have 10 tiles."
+          },
+          {
+            "question": "Which letter is missing: M, N, ?, P, Q?",
+            "steps": [
+              "The letters go in alphabet order.",
+              "After N comes O, and then P."
+            ],
+            "answer": "The missing letter is O."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "pattern",
@@ -487,6 +611,46 @@
         "I can choose a solid by what it does.",
         "I can complete a simple mirror picture."
       ],
+      "search": {
+        "title": "Class 1 shapes and solids worksheet: sides and corners",
+        "description": "Class 1 shapes and solids: count sides and corners, tell which solids roll and finish a mirror picture. Worked example, practice questions and a printable worksheet.",
+        "example": {
+          "title": "Count the corners on three shapes",
+          "question": "A triangle, a square and a circle are drawn on a card. How many corners do the three shapes have altogether?",
+          "steps": [
+            "A triangle has 3 corners. A square has 4 corners.",
+            "A circle is round all the way and has no corners, so it adds 0.",
+            "3 + 4 + 0 = 7."
+          ],
+          "answer": "The three shapes have 7 corners altogether."
+        },
+        "questions": [
+          {
+            "question": "Which one is a cone: a party hat, a tin or a ball?",
+            "steps": [
+              "A tin is a cylinder and a ball is a sphere.",
+              "A party hat comes to a point at the top, so it is a cone."
+            ],
+            "answer": "The party hat is a cone."
+          },
+          {
+            "question": "Which of these can roll: a ball, a dice or a brick?",
+            "steps": [
+              "A dice is a cube and a brick is a cuboid. Both have flat faces and corners, so they slide.",
+              "A ball is round all over, so it rolls."
+            ],
+            "answer": "The ball can roll."
+          },
+          {
+            "question": "A butterfly picture has a mirror line down the middle. The left wing has 5 spots. How many spots does the right wing have?",
+            "steps": [
+              "A mirror line makes both halves match.",
+              "Every spot on the left has a twin on the right, so there are 5 on the right."
+            ],
+            "answer": "The right wing has 5 spots."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "corner",
@@ -673,6 +837,47 @@
         "I can compare weights.",
         "I can choose a sensible unit."
       ],
+      "search": {
+        "title": "Class 1 measurement worksheet: length and weight",
+        "description": "Class 1 measurement: measure length with equal units from zero, compare weights on a balance and choose a sensible unit. Worked example, practice and a free worksheet.",
+        "example": {
+          "title": "Measure a pencil with paper clips",
+          "question": "A pencil starts at zero and reaches 9 equal paper clips. A crayon starts at zero and reaches 6 of the same clips. How many clips longer is the pencil?",
+          "steps": [
+            "Both start at zero and use equal clips, so the comparison is fair.",
+            "The pencil is 9 clips long and the crayon is 6 clips long.",
+            "9 − 6 = 3."
+          ],
+          "answer": "The pencil is 3 clips longer than the crayon."
+        },
+        "questions": [
+          {
+            "question": "A balance has 8 cubes on the left and 5 cubes of the same weight on the right. Which side is heavier, and how many cubes make it level?",
+            "steps": [
+              "The side with more equal cubes is heavier, so the left side goes down.",
+              "5 + 3 = 8, so add 3 cubes to the right side."
+            ],
+            "answer": "The left side is heavier. Add 3 cubes to the right to make it level."
+          },
+          {
+            "question": "You want to measure a pencil. Which unit is more sensible: paper clips or footsteps?",
+            "steps": [
+              "A pencil is small, so choose a small unit.",
+              "A footstep is far too big. Paper clips fit along the pencil."
+            ],
+            "answer": "Paper clips are the more sensible unit."
+          },
+          {
+            "question": "Sam measures a desk with 4 big blocks. Lee measures the same desk with 8 small blocks. Why are their answers different?",
+            "steps": [
+              "Big blocks and small blocks are not the same size.",
+              "It takes more small blocks to cover the same length.",
+              "To compare fairly, use units that are all the same size."
+            ],
+            "answer": "The blocks are different sizes. Use equal units to measure fairly."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "unit",
@@ -796,6 +1001,46 @@
         "I can find a later time.",
         "I can find a day or month."
       ],
+      "search": {
+        "title": "Class 1 reading clocks worksheet: o'clock, half past",
+        "description": "Class 1 maths time worksheet: read o'clock and half past on a clock, find a time one hour later and put months in order. Worked example, practice and answers.",
+        "example": {
+          "title": "Read half past on a clock",
+          "question": "The long hand points to 6. The short hand is between 8 and 9. What time is it?",
+          "steps": [
+            "The long hand on 6 means half an hour has passed.",
+            "The short hand has passed 8 and has not reached 9, so the hour is 8.",
+            "We say half past 8."
+          ],
+          "answer": "It is half past 8, or 8:30."
+        },
+        "questions": [
+          {
+            "question": "The long hand points to 12 and the short hand points to 9. What time is it?",
+            "steps": [
+              "The long hand on 12 means an o'clock time.",
+              "The short hand shows the hour. It points to 9."
+            ],
+            "answer": "It is 9 o'clock."
+          },
+          {
+            "question": "A film starts at exactly 4 o'clock and lasts 1 hour. What time does it end?",
+            "steps": [
+              "1 hour later is the next hour on the clock.",
+              "The hour after 4 is 5."
+            ],
+            "answer": "The film ends at 5 o'clock."
+          },
+          {
+            "question": "Which month comes between March and May?",
+            "steps": [
+              "The months in order are January, February, March, April, May.",
+              "April sits between March and May."
+            ],
+            "answer": "April comes between March and May."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "hour hand",
@@ -929,6 +1174,48 @@
         "I can total two prices.",
         "I can work out my change."
       ],
+      "search": {
+        "title": "Class 1 money worksheet: coins, prices and change",
+        "description": "Class 1 maths money worksheet: add coin and note values in rupees, total two prices and work out change. Worked example, practice questions and answers to check.",
+        "example": {
+          "title": "Total two prices and find the change",
+          "question": "A pencil costs Rs 12 and a rubber costs Rs 5. Kiran pays with a Rs 20 note. How much does he spend, and how much change does he get?",
+          "steps": [
+            "Add the two prices: 12 + 5 = 17.",
+            "Count on from 17 to 20 to find the change: that is 3.",
+            "Check: 20 − 17 = 3."
+          ],
+          "answer": "He spends Rs 17 and gets Rs 3 change."
+        },
+        "questions": [
+          {
+            "question": "Neha has one Rs 10 coin, one Rs 5 coin and two Rs 2 coins. How much money does she have?",
+            "steps": [
+              "Add the big coins first: 10 + 5 = 15.",
+              "Two Rs 2 coins make 2 + 2 = 4.",
+              "15 + 4 = 19."
+            ],
+            "answer": "Neha has Rs 19."
+          },
+          {
+            "question": "A notebook costs Rs 35. Ravi pays with a Rs 50 note. How much change does he get?",
+            "steps": [
+              "Change is what is left: 50 − 35.",
+              "Count on from 35 to 40, which is 5. Then 40 to 50, which is 10. 5 + 10 = 15."
+            ],
+            "answer": "Ravi gets Rs 15 change."
+          },
+          {
+            "question": "Use Rs 1, Rs 2, Rs 5 and Rs 10 coins. Which 3 coins make exactly Rs 9?",
+            "steps": [
+              "Start with the biggest coin that fits: Rs 5. That leaves Rs 4.",
+              "Rs 4 is two Rs 2 coins.",
+              "5 + 2 + 2 = 9, and that is 3 coins."
+            ],
+            "answer": "A Rs 5 coin and two Rs 2 coins make Rs 9."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "coin",
@@ -1105,6 +1392,45 @@
         "I can find someone's place in a row.",
         "I can follow a picture change or route."
       ],
+      "search": {
+        "title": "Class 1 reasoning worksheet: odd one out and order",
+        "description": "Class 1 reasoning worksheet: use every clue to order things, find the odd one out, name a place in a queue and follow a route. Worked example and practice answers.",
+        "example": {
+          "title": "Order three friends by height",
+          "question": "Ria is taller than Tom. Tom is taller than Sam. Who is the tallest, and who is the shortest?",
+          "steps": [
+            "Use both clues. Ria is taller than Tom, and Tom is taller than Sam.",
+            "So the order from tallest to shortest is Ria, Tom, Sam."
+          ],
+          "answer": "Ria is the tallest and Sam is the shortest."
+        },
+        "questions": [
+          {
+            "question": "Which is the odd one out: a cat, a dog, a cow or a chair?",
+            "steps": [
+              "Look at what the things have in common.",
+              "The cat, the dog and the cow are animals. A chair is not an animal."
+            ],
+            "answer": "The chair is the odd one out."
+          },
+          {
+            "question": "In a queue of 6 children, Zoya is 4th from the front. How many children are behind Zoya?",
+            "steps": [
+              "Count from the front: Zoya is 4th. Places 5 and 6 are behind her.",
+              "Or take away: 6 − 4 = 2."
+            ],
+            "answer": "2 children are behind Zoya."
+          },
+          {
+            "question": "A rover starts on a line. It goes 3 steps forward and then 1 step back. How many steps is it from the start?",
+            "steps": [
+              "Forward 3 steps puts the rover 3 steps from the start.",
+              "Back 1 step moves it closer: 3 − 1 = 2."
+            ],
+            "answer": "The rover is 2 steps from the start."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "clue",

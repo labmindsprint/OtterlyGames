@@ -4,6 +4,10 @@
   "name": "Class 2",
   "ages": "Ages 6 to 7",
   "blurb": "Hundreds, equal groups, lines and data.",
+  "search": {
+    "title": "Class 2 maths lessons, practice and printable worksheets",
+    "description": "Class 2 maths for ages 6 to 7: three-digit numbers, adding and subtracting, equal groups, shapes, measures, time, money and data. Every lesson has a printable worksheet."
+  },
   "live": true,
   "grade": "class-2",
   "chapters": [
@@ -17,6 +21,47 @@
         "I can match a three-digit number to its written name."
       ],
       "source": "class-2/numbers",
+      "search": {
+        "title": "Class 2 place value: hundreds, tens and ones worksheet",
+        "description": "Class 2 place value practice for three-digit numbers: read hundreds, tens and ones, compare numbers and match number names, with a worked example and free worksheet.",
+        "example": {
+          "title": "Read and compare three-digit numbers",
+          "question": "Rohan has 3 hundreds, 5 tens and 6 ones. What number is that, and is it bigger or smaller than 365?",
+          "steps": [
+            "Write each place as a number: 3 hundreds is 300, 5 tens is 50 and 6 ones is 6.",
+            "Add them: 300 + 50 + 6 = 356.",
+            "Compare with 365. Both have 3 hundreds, but 5 tens is less than 6 tens."
+          ],
+          "answer": "The number is 356, and it is smaller than 365."
+        },
+        "questions": [
+          {
+            "question": "Write 705 as hundreds, tens and ones. What does the 0 tell you?",
+            "steps": [
+              "The 7 is in the hundreds place and the 5 is in the ones place.",
+              "The 0 sits in the tens place, so there are no tens."
+            ],
+            "answer": "7 hundreds, 0 tens and 5 ones. The 0 shows there are no tens."
+          },
+          {
+            "question": "Which number is bigger, 428 or 482? Say which place decides.",
+            "steps": [
+              "Both numbers have 4 hundreds, so look at the tens next.",
+              "428 has 2 tens and 482 has 8 tens. 8 tens is more than 2 tens."
+            ],
+            "answer": "482 is bigger. The tens place decides."
+          },
+          {
+            "question": "Write two hundred and nineteen using digits.",
+            "steps": [
+              "Two hundred is 200.",
+              "Nineteen is 1 ten and 9 ones, which is 19.",
+              "Add them: 200 + 19 = 219."
+            ],
+            "answer": "219"
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "hundred",
@@ -207,6 +252,46 @@
         "I can find a missing digit or amount."
       ],
       "source": "class-2/operations",
+      "search": {
+        "title": "Class 2 addition, subtraction and equal groups practice",
+        "description": "Class 2 adding and subtracting with swaps, plus equal groups and missing numbers. A worked example, practice questions with answers and a free printable worksheet.",
+        "example": {
+          "title": "Add two-digit numbers with a swap",
+          "question": "Sana has 46 stickers and gets 38 more. How many stickers does she have now?",
+          "steps": [
+            "Add the ones first: 6 + 8 = 14 ones.",
+            "Swap 10 ones for 1 ten. That leaves 4 ones and 1 extra ten.",
+            "Add the tens: 4 + 3 + 1 = 8 tens. So the answer is 84."
+          ],
+          "answer": "Sana has 84 stickers now."
+        },
+        "questions": [
+          {
+            "question": "A bus has 63 seats and 28 seats are taken. How many seats are empty?",
+            "steps": [
+              "You cannot take 8 ones from 3 ones, so swap 1 ten for 10 ones.",
+              "63 becomes 5 tens and 13 ones. Now 13 − 8 = 5 ones and 5 − 2 = 3 tens."
+            ],
+            "answer": "35 seats are empty."
+          },
+          {
+            "question": "There are 4 plates with 5 biscuits on each plate. How many biscuits are there altogether?",
+            "steps": [
+              "Each plate is one group of 5.",
+              "Count in 5s four times: 5, 10, 15, 20."
+            ],
+            "answer": "4 groups of 5 make 20 biscuits."
+          },
+          {
+            "question": "Maya needs 30 stickers for a card. She has 18. How many more does she need?",
+            "steps": [
+              "The whole is 30 and one part is 18.",
+              "Find the missing part: 30 − 18 = 12."
+            ],
+            "answer": "She needs 12 more stickers."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "swap",
@@ -410,6 +495,46 @@
         "I can use the same rule for a new number."
       ],
       "source": "class-2/patterns",
+      "search": {
+        "title": "Class 2 number patterns and picture patterns worksheet",
+        "description": "Class 2 patterns: find the rule in a number row, continue repeating and growing picture patterns and use the same rule again. Print a free worksheet for more.",
+        "example": {
+          "title": "Find the rule in a number row",
+          "question": "Find the next number in this pattern: 6, 11, 16, 21, __.",
+          "steps": [
+            "Check the jump between neighbours: 11 − 6 = 5, 16 − 11 = 5 and 21 − 16 = 5.",
+            "The rule is add 5.",
+            "Add 5 to the last number: 21 + 5 = 26."
+          ],
+          "answer": "The next number is 26. The rule is add 5."
+        },
+        "questions": [
+          {
+            "question": "A bead necklace goes red, blue, blue, red, blue, blue, red. What colour comes next?",
+            "steps": [
+              "The repeat unit is red, blue, blue.",
+              "The last bead was red, which starts a new unit. Blue comes after red."
+            ],
+            "answer": "Blue."
+          },
+          {
+            "question": "Picture 1 has 2 tiles, Picture 2 has 5 tiles and Picture 3 has 8 tiles. How many tiles will Picture 4 have?",
+            "steps": [
+              "5 − 2 = 3 and 8 − 5 = 3, so each picture adds 3 tiles.",
+              "Add 3 to Picture 3: 8 + 3 = 11."
+            ],
+            "answer": "Picture 4 has 11 tiles."
+          },
+          {
+            "question": "A rule machine adds 4 to every number. What comes out when 7 goes in?",
+            "steps": [
+              "The rule is add 4.",
+              "7 + 4 = 11."
+            ],
+            "answer": "11 comes out."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "rule",
@@ -1034,6 +1159,46 @@
         "I can compare thermometer readings."
       ],
       "source": "class-2/measurement",
+      "search": {
+        "title": "Class 2 measurement: length, weight and capacity practice",
+        "description": "Class 2 measuring: use a ruler from zero, compare weight and capacity and read a thermometer. Includes worked questions and a printable worksheet.",
+        "example": {
+          "title": "Measure two things from zero",
+          "question": "A pencil starts at 0 on a ruler and ends at 9 cm. A crayon starts at 0 and ends at 6 cm. How much longer is the pencil?",
+          "steps": [
+            "Both start at 0, so the number at the end is the length: pencil 9 cm, crayon 6 cm.",
+            "Find the difference: 9 − 6 = 3."
+          ],
+          "answer": "The pencil is 3 cm longer."
+        },
+        "questions": [
+          {
+            "question": "A small bottle holds 2 litres and a big bottle holds 5 litres. How many litres do the two full bottles hold together?",
+            "steps": [
+              "Capacity is how much a container holds.",
+              "Add the two amounts: 2 + 5 = 7."
+            ],
+            "answer": "Together they hold 7 litres."
+          },
+          {
+            "question": "A balance has a 5 kg bag of rice on the left and a 2 kg bag of flour on the right. Which side goes down, and how much heavier is that bag?",
+            "steps": [
+              "The heavier side tips down.",
+              "5 kg is more than 2 kg, so the rice side goes down.",
+              "5 − 2 = 3."
+            ],
+            "answer": "The left side goes down. The rice is 3 kg heavier."
+          },
+          {
+            "question": "A thermometer shows 30 degrees. Then it gets 5 degrees cooler. What does it show now?",
+            "steps": [
+              "Cooler means the level moves down the thermometer.",
+              "30 − 5 = 25."
+            ],
+            "answer": "It shows 25 degrees."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "length",
@@ -1232,6 +1397,46 @@
         "I can use a calendar or timetable."
       ],
       "source": "class-2/time",
+      "search": {
+        "title": "Class 2 time worksheet: quarter past, quarter to, calendar",
+        "description": "Class 2 telling the time to the quarter hour, working out how long things take and using a calendar. Try the questions, then print a free worksheet.",
+        "example": {
+          "title": "Read quarter past from the hands",
+          "question": "The short hand is just past the 5 and the long hand points to the 3. What time does the clock show?",
+          "steps": [
+            "The short hand tells the hour. It is just past 5, so the hour is 5.",
+            "The long hand on 3 means 15 minutes past, which is quarter past."
+          ],
+          "answer": "The clock shows quarter past 5, which is 5:15."
+        },
+        "questions": [
+          {
+            "question": "The long hand points to the 9 and the short hand is nearly on the 7. What time is it?",
+            "steps": [
+              "The long hand on 9 means 45 minutes past, or quarter to the next hour.",
+              "The short hand is nearly on 7, so the hour has not reached 7. It is 6 and a bit.",
+              "Quarter to 7 is the same as 6:45."
+            ],
+            "answer": "It is quarter to 7, written 6:45."
+          },
+          {
+            "question": "Football practice starts at 2 o'clock and ends at 5 o'clock. How many hours does it last?",
+            "steps": [
+              "Count the hours from 2 to 5: 2 to 3, then 3 to 4, then 4 to 5.",
+              "That is 3 hours."
+            ],
+            "answer": "Practice lasts 3 hours."
+          },
+          {
+            "question": "June 4 is a Tuesday. What day of the week is June 11?",
+            "steps": [
+              "A week has 7 days.",
+              "June 11 is exactly 7 days after June 4, so it is the same day of the week."
+            ],
+            "answer": "June 11 is also a Tuesday."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "quarter past",
@@ -1415,6 +1620,48 @@
         "I can compare purchases within a budget."
       ],
       "source": "class-2/money",
+      "search": {
+        "title": "Class 2 money: coins, notes and change questions",
+        "description": "Class 2 rupee money questions: make amounts with coins and notes, find change after paying and work out savings, with a printable worksheet.",
+        "example": {
+          "title": "Find the change from a Rs 50 note",
+          "question": "A kite costs Rs 28. Asha pays with a Rs 50 note. How much change does she get?",
+          "steps": [
+            "Count on from the price to the note. 28 + 2 = 30.",
+            "Then 30 + 20 = 50.",
+            "Add the two jumps: 2 + 20 = 22."
+          ],
+          "answer": "Asha gets Rs 22 change."
+        },
+        "questions": [
+          {
+            "question": "What is the total of one Rs 20 note, one Rs 10 coin, one Rs 5 coin and one Rs 2 coin?",
+            "steps": [
+              "Add the biggest first: 20 + 10 = 30.",
+              "Add the 5: 30 + 5 = 35.",
+              "Add the 2: 35 + 2 = 37."
+            ],
+            "answer": "The total is Rs 37."
+          },
+          {
+            "question": "Dev has Rs 45 saved. He spends Rs 18 on a book. How much does he have left?",
+            "steps": [
+              "Take away what he spent: 45 − 18.",
+              "45 − 20 = 25, and 20 is 2 too many, so add 2 back: 25 + 2 = 27."
+            ],
+            "answer": "Dev has Rs 27 left."
+          },
+          {
+            "question": "Ria has Rs 30. A pen costs Rs 12 and a notebook costs Rs 15. Can she buy both?",
+            "steps": [
+              "Add the two prices: 12 + 15 = 27.",
+              "Rs 27 is less than Rs 30, so both fit in the budget.",
+              "30 − 27 = 3."
+            ],
+            "answer": "Yes. She can buy both and has Rs 3 left."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "change",
@@ -1598,6 +1845,46 @@
         "I can check a statement about data."
       ],
       "source": "class-2/data",
+      "search": {
+        "title": "Class 2 picture graphs and tally marks worksheet",
+        "description": "Class 2 data handling: read a picture graph key, compare groups, count tally marks and check statements. Practise with questions, then print a worksheet.",
+        "example": {
+          "title": "Read a picture graph key",
+          "question": "In a picture graph of class pets, 1 picture stands for 1 pet. Dogs have 6 pictures and cats have 4. How many pets are there altogether, and how many more dogs than cats?",
+          "steps": [
+            "Read the key first: each picture is 1 pet, so there are 6 dogs and 4 cats.",
+            "Altogether: 6 + 4 = 10.",
+            "How many more: 6 − 4 = 2."
+          ],
+          "answer": "There are 10 pets altogether, and 2 more dogs than cats."
+        },
+        "questions": [
+          {
+            "question": "A tally chart shows 4 full groups of 5 marks and 3 more marks. How many tally marks is that?",
+            "steps": [
+              "Count the full groups in 5s: 5, 10, 15, 20.",
+              "Count on the 3 extra marks: 21, 22, 23."
+            ],
+            "answer": "There are 23 tally marks."
+          },
+          {
+            "question": "A picture graph shows 7 votes for red, 4 votes for blue and 5 votes for green. Is this true: Green has more votes than blue?",
+            "steps": [
+              "Find each number: green has 5 votes and blue has 4.",
+              "5 is more than 4."
+            ],
+            "answer": "True. Green has 5 votes and blue has 4, so green has 1 more."
+          },
+          {
+            "question": "In a picture graph each smiley stands for 2 children. The football row has 4 smileys. How many children chose football?",
+            "steps": [
+              "Read the key: 1 smiley is 2 children.",
+              "Count in 2s for 4 smileys: 2, 4, 6, 8."
+            ],
+            "answer": "8 children chose football."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "pictograph",
@@ -1829,6 +2116,46 @@
         "I can find a place in a row."
       ],
       "source": "class-2/patterns",
+      "search": {
+        "title": "Class 2 reasoning puzzles: codes, odd one out, order",
+        "description": "Class 2 logical reasoning: find the odd one out, read a simple code, spot hidden shapes and find a place in a row. Includes a free printable worksheet.",
+        "example": {
+          "title": "Find a place from the other end",
+          "question": "There are 9 children in a row. Leo is 4th from the left. What place is Leo counting from the right?",
+          "steps": [
+            "Leo is 4th from the left, so 3 children stand to his left.",
+            "That leaves 9 − 4 = 5 children on his right.",
+            "Count those 5 children, then Leo: 5 + 1 = 6."
+          ],
+          "answer": "Leo is 6th from the right."
+        },
+        "questions": [
+          {
+            "question": "Which is the odd one out: apple, banana, mango or carrot? Why?",
+            "steps": [
+              "Look for what most of them share. Apple, banana and mango are all fruits.",
+              "A carrot is a vegetable."
+            ],
+            "answer": "Carrot is the odd one out because the others are fruits."
+          },
+          {
+            "question": "In a code, A = 1, B = 2, C = 3 and D = 4. What numbers does the word BAD give?",
+            "steps": [
+              "Look up each letter in the key: B is 2, A is 1 and D is 4.",
+              "Write the numbers in the same order as the letters."
+            ],
+            "answer": "BAD is 2 1 4."
+          },
+          {
+            "question": "A small triangle goes with a big triangle. Using the same rule, what goes with a small star?",
+            "steps": [
+              "Compare the first pair: the shape stays the same and the second one is bigger.",
+              "Use the same rule on the small star."
+            ],
+            "answer": "A big star."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "odd one out",

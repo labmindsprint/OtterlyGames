@@ -4,6 +4,10 @@
   "name": "Class 3",
   "ages": "Ages 7 to 8",
   "blurb": "Thousands, multiplying, fractions and timetables.",
+  "search": {
+    "title": "Class 3 maths: fractions, multiplying and worksheets",
+    "description": "Class 3 maths for ages 7 to 8: four-digit numbers, multiplying and dividing, fractions, shapes, measures, time, money and data. Each lesson has a printable worksheet."
+  },
   "live": true,
   "grade": "class-3",
   "chapters": [
@@ -17,6 +21,48 @@
         "I can solve a number clue."
       ],
       "source": "class-3/numbers",
+      "search": {
+        "title": "Class 3 four-digit numbers and rounding worksheet",
+        "description": "Class 3 place value for four-digit numbers: build and name numbers, compare and order them, and round to the nearest ten. Worked example and a free worksheet.",
+        "example": {
+          "title": "Build, name and round a number",
+          "question": "What number has 6 thousands, 3 hundreds, 0 tens and 8 ones? Round it to the nearest ten.",
+          "steps": [
+            "Write the digits in place order: 6, 3, 0, 8. The number is 6308.",
+            "Look at the ones digit. 8 is 5 or more, so round up.",
+            "6308 sits between 6300 and 6310, and it is closer to 6310."
+          ],
+          "answer": "The number is 6308, and it rounds to 6310."
+        },
+        "questions": [
+          {
+            "question": "Put these in order from smallest to biggest: 3705, 3570, 3750.",
+            "steps": [
+              "All three have 3 thousands, so compare the hundreds. 3570 has 5 hundreds and the others have 7, so 3570 is smallest.",
+              "3705 and 3750 both have 7 hundreds. Compare the tens: 0 tens is less than 5 tens."
+            ],
+            "answer": "3570, 3705, 3750"
+          },
+          {
+            "question": "Write two thousand and forty-six using digits.",
+            "steps": [
+              "Two thousand is 2000. There are no hundreds, so the hundreds place holds a 0.",
+              "Forty-six is 4 tens and 6 ones.",
+              "2000 + 40 + 6 = 2046."
+            ],
+            "answer": "2046"
+          },
+          {
+            "question": "Round 7852 to the nearest ten.",
+            "steps": [
+              "Look at the ones digit: it is 2.",
+              "0 to 4 rounds down, so the tens stay the same.",
+              "7852 is closer to 7850 than to 7860."
+            ],
+            "answer": "7850"
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "thousand",
@@ -214,6 +260,46 @@
         "I can choose operations for a story."
       ],
       "source": "class-3/operations",
+      "search": {
+        "title": "Class 3 multiplication, division and word problems",
+        "description": "Class 3 multiplying and dividing with arrays, equal sharing and remainders, then two-step word problems. Practise with answers, then print a free worksheet.",
+        "example": {
+          "title": "Solve a two-step cupcake story",
+          "question": "Each tray holds 8 cupcakes. Pria bakes 3 full trays and gives away 4 cupcakes. How many cupcakes does she have left?",
+          "steps": [
+            "Step 1: 3 trays of 8 is 3 × 8 = 24 cupcakes.",
+            "Step 2: take away the 4 she gave away: 24 − 4 = 20."
+          ],
+          "answer": "Pria has 20 cupcakes left."
+        },
+        "questions": [
+          {
+            "question": "Share 17 marbles equally between 5 friends. How many does each friend get, and how many are left over?",
+            "steps": [
+              "Find the biggest 5 times table fact that fits in 17: 5 × 3 = 15.",
+              "Each friend gets 3 marbles. 17 − 15 = 2 marbles are left over."
+            ],
+            "answer": "Each friend gets 3 marbles and 2 are left over (17 ÷ 5 = 3 remainder 2)."
+          },
+          {
+            "question": "Work out 34 × 3 by splitting 34 into 30 and 4.",
+            "steps": [
+              "Multiply the tens: 30 × 3 = 90.",
+              "Multiply the ones: 4 × 3 = 12.",
+              "Add the two parts: 90 + 12 = 102."
+            ],
+            "answer": "34 × 3 = 102"
+          },
+          {
+            "question": "A hall has 5 rows of seats with 7 seats in each row. How many seats are there? Write the matching fact with the numbers swapped.",
+            "steps": [
+              "5 rows of 7 seats is 5 × 7.",
+              "5 × 7 = 35. Swapping the numbers gives 7 × 5 = 35, the same total."
+            ],
+            "answer": "There are 35 seats, and 7 × 5 = 35 too."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "multiply",
@@ -408,6 +494,46 @@
         "I can find a fraction of a group."
       ],
       "source": "class-3/fractions",
+      "search": {
+        "title": "Class 3 fractions worksheet: equal parts and comparing",
+        "description": "Class 3 fractions practice: read shaded fractions, check parts are equal, compare equal fractions and find a fraction of a group. Free worksheet, optional answer key.",
+        "example": {
+          "title": "Read a shaded fraction",
+          "question": "A ribbon is cut into 6 equal pieces and 5 pieces are painted red. What fraction of the ribbon is painted red?",
+          "steps": [
+            "The bottom number says how many equal parts the whole is cut into: 6.",
+            "The top number says how many of those parts are painted: 5."
+          ],
+          "answer": "5/6 of the ribbon is painted red."
+        },
+        "questions": [
+          {
+            "question": "A sandwich is cut into 4 pieces, but 2 pieces are big and 2 are small. Is each piece one quarter? Why or why not?",
+            "steps": [
+              "A quarter is one of 4 equal parts.",
+              "These 4 pieces are not the same size, so they are not equal parts."
+            ],
+            "answer": "No. Quarters must be equal parts, so these pieces are not quarters."
+          },
+          {
+            "question": "Mia colours 1/2 of a paper strip. Raj colours 2/4 of an identical strip. Who coloured more, or is it the same?",
+            "steps": [
+              "The strips are the same size, so the wholes match.",
+              "Half is 1 of 2 equal parts. Two quarters fit exactly into one half."
+            ],
+            "answer": "They coloured the same amount: 1/2 = 2/4."
+          },
+          {
+            "question": "There are 20 stickers. Find 1/5 of the stickers.",
+            "steps": [
+              "1/5 means share the stickers into 5 equal groups.",
+              "20 ÷ 5 = 4 stickers in each group.",
+              "One group is 1/5 of the stickers."
+            ],
+            "answer": "1/5 of 20 stickers is 4 stickers."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "fraction",
@@ -649,6 +775,45 @@
         "I can find a shape's boundary length."
       ],
       "source": "class-3/geometry",
+      "search": {
+        "title": "Class 3 shapes, symmetry and perimeter practice",
+        "description": "Class 3 geometry: describe flat and solid shapes, find lines of symmetry and mirror images, and measure perimeter. Includes a printable worksheet.",
+        "example": {
+          "title": "Find the perimeter of a rectangle",
+          "question": "A rectangle is 7 cm long and 4 cm wide. What is its perimeter?",
+          "steps": [
+            "The perimeter is the distance all the way round the edge.",
+            "A rectangle has two long sides and two short sides: 7 + 4 + 7 + 4 = 22."
+          ],
+          "answer": "The perimeter is 22 cm."
+        },
+        "questions": [
+          {
+            "question": "A cylinder is shaped like a tin of beans. How many flat faces and how many curved surfaces does it have?",
+            "steps": [
+              "The top and bottom of the tin are flat circles: 2 flat faces.",
+              "The side wraps all the way round: 1 curved surface."
+            ],
+            "answer": "2 flat faces and 1 curved surface."
+          },
+          {
+            "question": "Does the capital letter T have a line of symmetry? Say where you would fold it.",
+            "steps": [
+              "Imagine folding the T along an up-and-down line through the middle of its stem.",
+              "The left half of the top bar lands exactly on the right half."
+            ],
+            "answer": "Yes. T has a line of symmetry down the middle."
+          },
+          {
+            "question": "A square garden has sides of 5 m. How far do you walk to go once all the way round it?",
+            "steps": [
+              "All 4 sides of a square are the same length.",
+              "5 + 5 + 5 + 5 = 20, which is also 4 × 5."
+            ],
+            "answer": "You walk 20 m."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "symmetry",
@@ -1019,6 +1184,46 @@
         "I can combine mixed units."
       ],
       "source": "class-3/measurement",
+      "search": {
+        "title": "Class 3 reading scales and measurement worksheet",
+        "description": "Class 3 measurement: read scales on rulers, jugs and thermometers, compare mass and capacity, and add mixed units like kg and g. Free printable worksheet.",
+        "example": {
+          "title": "Work out what each step is worth",
+          "question": "A scale is labelled 0, 10, 20, 30. Each gap between labels is split into 5 equal steps. The pointer is 3 steps past the 20. What does it read?",
+          "steps": [
+            "Between 20 and 30 there are 10 to share into 5 equal steps: 10 ÷ 5 = 2. Each step is worth 2.",
+            "3 steps past 20 is 3 × 2 = 6 more.",
+            "20 + 6 = 26."
+          ],
+          "answer": "The pointer reads 26."
+        },
+        "questions": [
+          {
+            "question": "A thermometer reads 24 degrees Celsius in the morning and 31 degrees Celsius in the afternoon. How many degrees did it rise?",
+            "steps": [
+              "Count up from 24 to 30: that is 6.",
+              "Then 30 to 31 is 1 more: 6 + 1 = 7."
+            ],
+            "answer": "It rose by 7 degrees."
+          },
+          {
+            "question": "A bag of flour has a mass of 1 kg 200 g and a bag of sugar has a mass of 800 g. What is their total mass in grams?",
+            "steps": [
+              "Change the units first: 1 kg 200 g is 1000 g + 200 g = 1200 g.",
+              "Add: 1200 g + 800 g = 2000 g."
+            ],
+            "answer": "The total is 2000 g, which is 2 kg."
+          },
+          {
+            "question": "A bucket holds 12 litres. A jug holds 3 litres. How many full jugs of water fill the bucket?",
+            "steps": [
+              "Count how many 3s fit into 12: 3, 6, 9, 12.",
+              "That is 4 jugs, and 12 ÷ 3 = 4."
+            ],
+            "answer": "4 full jugs fill the bucket."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "scale",
@@ -1207,6 +1412,46 @@
         "I can use dates and timetables."
       ],
       "source": "class-3/time",
+      "search": {
+        "title": "Class 3 time: clocks, timetables and elapsed time practice",
+        "description": "Class 3 time worksheet: read clocks to five minutes, find time that crosses the hour, use dates and read timetables. A worked example, questions and answers.",
+        "example": {
+          "title": "Find time that crosses the hour",
+          "question": "A film starts at 3:40 and ends at 4:25. How long is the film?",
+          "steps": [
+            "Jump to the next hour first: 3:40 to 4:00 is 20 minutes.",
+            "Then 4:00 to 4:25 is 25 more minutes.",
+            "Add the jumps: 20 + 25 = 45."
+          ],
+          "answer": "The film lasts 45 minutes."
+        },
+        "questions": [
+          {
+            "question": "The short hand is between the 6 and the 7. The long hand points to the 7. What time is it?",
+            "steps": [
+              "The short hand is between 6 and 7, so the hour is 6.",
+              "The long hand on 7: count in 5s to 35 minutes past."
+            ],
+            "answer": "It is 6:35, which is 35 minutes past 6 or 25 minutes to 7."
+          },
+          {
+            "question": "A train leaves at 10:15 and the journey takes 50 minutes. What time does it arrive?",
+            "steps": [
+              "From 10:15 to 11:00 is 45 minutes.",
+              "50 − 45 = 5 minutes still to add, so the train arrives at 5 minutes past 11."
+            ],
+            "answer": "The train arrives at 11:05."
+          },
+          {
+            "question": "A library book is borrowed on May 9 and is due back 14 days later. What is the due date?",
+            "steps": [
+              "14 days is 2 weeks because 2 × 7 = 14.",
+              "May 9 plus 7 days is May 16. Plus 7 more days is May 23."
+            ],
+            "answer": "The book is due on May 23."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "minutes past",
@@ -1398,6 +1643,47 @@
         "I can choose within a budget."
       ],
       "source": "class-3/money",
+      "search": {
+        "title": "Class 3 money: totals, change and better buy questions",
+        "description": "Class 3 money with rupees: add prices, find change, compare pack prices to find the better buy and stay in a budget. Includes a free printable worksheet.",
+        "example": {
+          "title": "Choose the better buy",
+          "question": "Pack A has 5 erasers for Rs 30. Pack B has 8 erasers for Rs 40. Which pack is the better buy?",
+          "steps": [
+            "Find the price of one eraser in each pack.",
+            "Pack A: Rs 30 ÷ 5 = Rs 6 each. Pack B: Rs 40 ÷ 8 = Rs 5 each.",
+            "Rs 5 is less than Rs 6."
+          ],
+          "answer": "Pack B is the better buy at Rs 5 for each eraser."
+        },
+        "questions": [
+          {
+            "question": "Aman buys a book for Rs 45 and a ruler for Rs 18. He pays with a Rs 100 note. How much change does he get?",
+            "steps": [
+              "Find the total: 45 + 18 = 63.",
+              "Find the change: 100 − 63 = 37."
+            ],
+            "answer": "Aman gets Rs 37 change."
+          },
+          {
+            "question": "Tara has Rs 80. A cap costs Rs 35 and a bag costs Rs 52. Can she buy both?",
+            "steps": [
+              "Add the prices: 35 + 52 = 87.",
+              "Rs 87 is more than Rs 80.",
+              "87 − 80 = 7."
+            ],
+            "answer": "No. Both cost Rs 87, which is Rs 7 more than she has."
+          },
+          {
+            "question": "One notebook costs Rs 15. How much do 4 notebooks cost?",
+            "steps": [
+              "4 equal prices means 4 × 15.",
+              "10 × 4 = 40 and 5 × 4 = 20, so 40 + 20 = 60."
+            ],
+            "answer": "4 notebooks cost Rs 60."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "total",
@@ -1604,6 +1890,46 @@
         "I can update a table or chart."
       ],
       "source": "class-3/data",
+      "search": {
+        "title": "Class 3 bar graphs and picture charts worksheet",
+        "description": "Class 3 data handling: read picture-chart keys and bar-chart scales, compare results, add bars and update a table. Practice questions and a free worksheet.",
+        "example": {
+          "title": "Read a bar chart scale",
+          "question": "A bar chart of favourite fruit has a scale that goes up in 2s. Mango reaches 10, apple reaches 6 and banana reaches 8. How many more children chose mango than apple?",
+          "steps": [
+            "Read where each bar stops against the scale: mango 10, apple 6.",
+            "Find the difference: 10 − 6 = 4."
+          ],
+          "answer": "4 more children chose mango than apple."
+        },
+        "questions": [
+          {
+            "question": "In a picture chart each picture stands for 2 children. The cricket row has 7 pictures. How many children chose cricket?",
+            "steps": [
+              "Read the key: 1 picture is 2 children.",
+              "7 pictures: 7 × 2 = 14."
+            ],
+            "answer": "14 children chose cricket."
+          },
+          {
+            "question": "A table shows Red 9 and Blue 14. Then 3 children move from Blue to Red. What are the new numbers?",
+            "steps": [
+              "Blue goes down by 3: 14 − 3 = 11.",
+              "Red goes up by 3: 9 + 3 = 12.",
+              "Check the total stays the same: 9 + 14 = 23 and 12 + 11 = 23."
+            ],
+            "answer": "Red is 12 and Blue is 11."
+          },
+          {
+            "question": "A bar chart shows football 7, cricket 9 and tennis 4. How many children are in the chart altogether?",
+            "steps": [
+              "Add the first two bars: 7 + 9 = 16.",
+              "Add the last bar: 16 + 4 = 20."
+            ],
+            "answer": "There are 20 children altogether."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "key",
@@ -1856,6 +2182,46 @@
         "I can copy a picture rule."
       ],
       "source": "class-3/reasoning",
+      "search": {
+        "title": "Class 3 number, letter and picture patterns worksheet",
+        "description": "Class 3 patterns practice: find the rule in number series, letter patterns and turning pictures, then use it to continue. Print a free worksheet for more.",
+        "example": {
+          "title": "Find the rule and continue",
+          "question": "Find the rule and the next two numbers: 5, 12, 19, 26, __, __.",
+          "steps": [
+            "Check every pair: 12 − 5 = 7, 19 − 12 = 7 and 26 − 19 = 7.",
+            "The rule is add 7.",
+            "26 + 7 = 33 and 33 + 7 = 40."
+          ],
+          "answer": "The rule is add 7. The next two numbers are 33 and 40."
+        },
+        "questions": [
+          {
+            "question": "Complete the pattern: 3, 6, 12, 24, __.",
+            "steps": [
+              "6 is 2 × 3, 12 is 2 × 6 and 24 is 2 × 12.",
+              "The rule is double. 2 × 24 = 48."
+            ],
+            "answer": "48"
+          },
+          {
+            "question": "Write the next two letters in this pattern: B, E, H, K, __, __.",
+            "steps": [
+              "From B to E skips C and D. Each step skips 2 letters.",
+              "After K, skip L and M to reach N. After N, skip O and P to reach Q."
+            ],
+            "answer": "N and Q"
+          },
+          {
+            "question": "An arrow points up, then right, then down, then left, turning a quarter turn clockwise each time. Which way does the 6th arrow point?",
+            "steps": [
+              "The pattern repeats every 4 arrows: up, right, down, left.",
+              "The 5th arrow is up again, so the 6th arrow is right."
+            ],
+            "answer": "The 6th arrow points right."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "rule",
@@ -2250,6 +2616,46 @@
         "I can find a hidden letter and follow directions."
       ],
       "source": "class-3/reasoning",
+      "search": {
+        "title": "Class 3 logical reasoning: codes, ranks and directions",
+        "description": "Class 3 reasoning puzzles: decode letter codes, find ranks in a queue, count ways to choose and follow compass directions. A worked example and a free worksheet.",
+        "example": {
+          "title": "Write a word in a letter code",
+          "question": "In a code every letter moves 2 steps forward in the alphabet, so A becomes C. What does the word CAB become?",
+          "steps": [
+            "Move each letter 2 steps forward.",
+            "C goes D, E, so C becomes E. A goes B, C, so A becomes C.",
+            "B goes C, D, so B becomes D."
+          ],
+          "answer": "CAB becomes ECD."
+        },
+        "questions": [
+          {
+            "question": "Rohan is 5th from the front in a queue of 12 children. How many children are behind him?",
+            "steps": [
+              "5 children are at the front up to Rohan, counting Rohan.",
+              "12 − 5 = 7 children are behind him."
+            ],
+            "answer": "7 children are behind Rohan."
+          },
+          {
+            "question": "A stall has 4 ice-cream flavours and 3 toppings. A treat is one flavour with one topping. How many different treats can you make?",
+            "steps": [
+              "Each of the 4 flavours can go with any of the 3 toppings.",
+              "4 × 3 = 12."
+            ],
+            "answer": "You can make 12 different treats."
+          },
+          {
+            "question": "North is up on a map. A robot moves East 3 squares, then North 2 squares, then West 1 square. Where is it from the start?",
+            "steps": [
+              "East 3 then West 1 leaves it 3 − 1 = 2 squares East of the start.",
+              "North 2 squares leaves it 2 squares North of the start."
+            ],
+            "answer": "It is 2 squares East and 2 squares North of the start."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "code",

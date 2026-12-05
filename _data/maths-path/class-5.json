@@ -4,6 +4,10 @@
   "name": "Class 5",
   "ages": "Ages 9 to 10",
   "blurb": "Decimals, angles, averages and logic.",
+  "search": {
+    "title": "Class 5 maths practice and printable worksheets",
+    "description": "Class 5 maths for ages 9 to 10: large numbers, HCF and LCM, fractions, decimals, angles, time, money, averages and reasoning. Lessons link to worksheets and checks."
+  },
   "chapters": [
     {
       "id": "numbers",
@@ -15,6 +19,46 @@
         "I can use Roman numerals."
       ],
       "source": "class-5/numbers",
+      "search": {
+        "title": "Class 5 large numbers: lakhs, crores and rounding",
+        "description": "Class 5 place value up to crores, comparing and rounding big numbers, and Roman numerals. A worked example, practice answers and a printable chapter worksheet.",
+        "example": {
+          "title": "Write a number with crores and lakhs",
+          "question": "Write 4 crore 7 lakh 25 thousand 300 in digits with Indian commas.",
+          "steps": [
+            "Write the parts in order: 4 crore, 07 lakh, 25 thousand and 300.",
+            "Keep the zero in 07 so the lakhs place has two digits.",
+            "Put the parts together: 4,07,25,300."
+          ],
+          "answer": "4,07,25,300. With international commas it is 40,725,300."
+        },
+        "questions": [
+          {
+            "question": "Round 8,764 to the nearest hundred.",
+            "steps": [
+              "Look at the tens digit. It is 6, which is 5 or more, so round up.",
+              "The hundreds go from 7 to 8, so 8,764 rounds to 8,800."
+            ],
+            "answer": "8,764 rounds to 8,800."
+          },
+          {
+            "question": "Which is greater: 2,45,610 or 2,54,160?",
+            "steps": [
+              "Both numbers have 6 digits and start with 2 lakh.",
+              "Compare the ten thousands: 4 and 5. 5 is more, so 2,54,160 is greater."
+            ],
+            "answer": "2,54,160 is greater."
+          },
+          {
+            "question": "What number does the Roman numeral CXLIV stand for?",
+            "steps": [
+              "Read the parts: C is 100, XL is 40 and IV is 4.",
+              "Add them: 100 + 40 + 4 = 144."
+            ],
+            "answer": "CXLIV is 144."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "place value",
@@ -413,6 +457,47 @@
         "I can use a repeating schedule and interpret leftovers."
       ],
       "source": "class-5/operations",
+      "search": {
+        "title": "Class 5 HCF, LCM and multi-step word problems",
+        "description": "Class 5 factors, multiples, HCF and LCM in everyday stories, plus bar-model word problems and remainders. Worked example, answers and a printable worksheet.",
+        "example": {
+          "title": "When do two lights blink together?",
+          "question": "One light blinks every 6 seconds and another every 9 seconds. They blink together now. After how many seconds do they next blink together?",
+          "steps": [
+            "List the multiples of 6: 6, 12, 18, 24.",
+            "List the multiples of 9: 9, 18, 27.",
+            "18 is the first number in both lists, so it is the LCM."
+          ],
+          "answer": "They next blink together after 18 seconds."
+        },
+        "questions": [
+          {
+            "question": "A florist has 24 roses and 36 tulips. She makes identical bunches using all the flowers. What is the greatest number of bunches she can make?",
+            "steps": [
+              "The number of bunches must divide both 24 and 36.",
+              "The common factors of 24 and 36 are 1, 2, 3, 4, 6 and 12. The highest is 12.",
+              "12 bunches have 2 roses and 3 tulips each."
+            ],
+            "answer": "She can make 12 bunches."
+          },
+          {
+            "question": "A store has 12,500 litres of water. It uses 4,750 litres in the morning and 3,900 litres in the afternoon. How much water is left?",
+            "steps": [
+              "Add the water used: 4,750 + 3,900 = 8,650 litres.",
+              "Take it from the total: 12,500 − 8,650 = 3,850."
+            ],
+            "answer": "3,850 litres are left."
+          },
+          {
+            "question": "95 cookies are packed into boxes of 6. How many boxes are needed to pack every cookie?",
+            "steps": [
+              "15 full boxes hold 15 × 6 = 90 cookies.",
+              "5 cookies are left over and need one more box."
+            ],
+            "answer": "16 boxes are needed."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "factor",
@@ -599,6 +684,45 @@
         "I can find what is left after fraction changes."
       ],
       "source": "class-5/fractions",
+      "search": {
+        "title": "Class 5 fractions: mixed numbers and equivalent fractions",
+        "description": "Class 5 mixed numbers, equivalent fractions, ordering fractions and finding what is left after repeated changes. Worked example, answers and a worksheet to print.",
+        "example": {
+          "title": "Change a mixed number to a fraction",
+          "question": "Write 2 3/4 as an improper fraction.",
+          "steps": [
+            "Each whole has 4 quarters, so 2 wholes are 2 × 4 = 8 quarters.",
+            "Add the 3 extra quarters: 8 + 3 = 11 quarters."
+          ],
+          "answer": "2 3/4 = 11/4."
+        },
+        "questions": [
+          {
+            "question": "Write a fraction equal to 3/5 that has 20 as its bottom number.",
+            "steps": [
+              "5 × 4 = 20, so multiply the top number by 4 as well.",
+              "3 × 4 = 12."
+            ],
+            "answer": "3/5 = 12/20."
+          },
+          {
+            "question": "Put 7/10, 1/2 and 3/5 in order from smallest to greatest.",
+            "steps": [
+              "Write each as tenths: 1/2 = 5/10 and 3/5 = 6/10. 7/10 stays the same.",
+              "Compare 5/10, 6/10 and 7/10."
+            ],
+            "answer": "The order is 1/2, 3/5, 7/10."
+          },
+          {
+            "question": "A tank has 60 litres of water. 1/5 is used in the morning. Then 1/2 of the water left is used in the afternoon. How many litres are left?",
+            "steps": [
+              "1/5 of 60 is 12, so 60 − 12 = 48 litres are left after the morning.",
+              "1/2 of 48 is 24, so 48 − 24 = 24 litres are left."
+            ],
+            "answer": "24 litres are left."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "mixed number",
@@ -828,6 +952,45 @@
         "I can calculate decimal money and measures."
       ],
       "source": "class-5/decimals",
+      "search": {
+        "title": "Class 5 decimals: tenths, hundredths and comparing",
+        "description": "Class 5 decimals shown as tenths and hundredths on grids and bars, with comparing, decimal money and measures. A worked example, answers and a printable worksheet.",
+        "example": {
+          "title": "Write shaded squares as a decimal",
+          "question": "A hundred-grid has 64 of its 100 equal squares shaded. Write the shaded part as a fraction and as a decimal.",
+          "steps": [
+            "Each square is one hundredth, so 64 shaded squares make 64/100.",
+            "64/100 is written 0.64: 6 tenths and 4 hundredths."
+          ],
+          "answer": "The shaded part is 64/100, which is 0.64."
+        },
+        "questions": [
+          {
+            "question": "Which is greater: 0.7 or 0.65?",
+            "steps": [
+              "Write 0.7 as 0.70 so both have two decimal places.",
+              "Compare 70 hundredths with 65 hundredths: 70 is more."
+            ],
+            "answer": "0.7 is greater than 0.65."
+          },
+          {
+            "question": "Aman buys a pen for Rs 12.75 and a ruler for Rs 8.50. How much does he spend altogether?",
+            "steps": [
+              "Add the decimal parts first: 0.75 + 0.50 = 1.25.",
+              "Add the whole rupees: 12 + 8 = 20. Then 20 + 1.25 = 21.25."
+            ],
+            "answer": "He spends Rs 21.25."
+          },
+          {
+            "question": "A rope is 2.6 m long and a ribbon is 2.45 m long. How much longer is the rope?",
+            "steps": [
+              "Write 2.6 as 2.60 so both have two decimal places.",
+              "Subtract: 2.60 − 2.45 = 0.15."
+            ],
+            "answer": "The rope is 0.15 m longer."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "tenth",
@@ -1243,6 +1406,46 @@
         "I can complete symmetry or fold a cube net."
       ],
       "source": "class-5/geometry",
+      "search": {
+        "title": "Class 5 angles, perimeter and area with worked answers",
+        "description": "Class 5 angles on a straight line, perimeter with a missing side, area of joined shapes, symmetry and cube nets. Worked example, answers and a worksheet to print.",
+        "example": {
+          "title": "Find the missing angle on a line",
+          "question": "Two angles sit side by side on a straight line. One angle is 65°. What is the other angle?",
+          "steps": [
+            "Angles on a straight line add up to 180°.",
+            "180 − 65 = 115, so the other angle is 115°."
+          ],
+          "answer": "The other angle is 115°."
+        },
+        "questions": [
+          {
+            "question": "A rectangular field has a perimeter of 60 m and a length of 18 m. What is its width?",
+            "steps": [
+              "Two lengths use 18 + 18 = 36 m.",
+              "The two widths use 60 − 36 = 24 m, so one width is 24 ÷ 2 = 12 m."
+            ],
+            "answer": "The width is 12 m."
+          },
+          {
+            "question": "A garden is a rectangle 8 m long and 5 m wide. A square pond with sides of 2 m takes up one corner. What area of the garden is not pond?",
+            "steps": [
+              "Whole garden: 8 × 5 = 40 square metres.",
+              "Pond: 2 × 2 = 4 square metres.",
+              "Take the pond away: 40 − 4 = 36."
+            ],
+            "answer": "36 square metres of the garden is not pond."
+          },
+          {
+            "question": "Is an angle of 120° acute, right or obtuse?",
+            "steps": [
+              "A right angle is 90° and a straight line is 180°.",
+              "120° is more than 90° but less than 180°."
+            ],
+            "answer": "It is an obtuse angle."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "angle",
@@ -1660,6 +1863,45 @@
         "I can solve a measurement story and estimate sensibly."
       ],
       "source": "class-5/measurement",
+      "search": {
+        "title": "Class 5 converting units: length, mass and capacity",
+        "description": "Class 5 measurement: read dials and thermometers, convert km, m, kg, g, l and ml, compare mixed units and choose sensible units. Worked answers and a worksheet.",
+        "example": {
+          "title": "Subtract capacities in litres and millilitres",
+          "question": "A tank has 15 l 400 ml of water. Then 6 l 750 ml is used. How much water is left?",
+          "steps": [
+            "Change both amounts to millilitres: 15,400 ml and 6,750 ml.",
+            "Subtract: 15,400 − 6,750 = 8,650 ml.",
+            "8,650 ml is 8 l 650 ml."
+          ],
+          "answer": "8 l 650 ml of water is left."
+        },
+        "questions": [
+          {
+            "question": "Which is heavier: 3 kg or 3,200 g?",
+            "steps": [
+              "Change 3 kg to grams: 3 × 1000 = 3,000 g.",
+              "Compare 3,000 g with 3,200 g. 3,200 is more."
+            ],
+            "answer": "3,200 g is heavier than 3 kg."
+          },
+          {
+            "question": "A kitchen scale dial counts in 100 g steps. The needle points halfway between 400 g and 500 g. What mass does it show?",
+            "steps": [
+              "The gap between 400 g and 500 g is 100 g, and half of 100 is 50.",
+              "400 + 50 = 450."
+            ],
+            "answer": "The dial shows 450 g."
+          },
+          {
+            "question": "At noon a thermometer shows 26 degrees Celsius. By evening it has fallen by 11 degrees. What does it show in the evening?",
+            "steps": [
+              "A fall means subtract: 26 − 11 = 15."
+            ],
+            "answer": "It shows 15 degrees Celsius."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "convert",
@@ -1841,6 +2083,46 @@
         "I can use a calendar and timetable."
       ],
       "source": "class-5/time",
+      "search": {
+        "title": "Class 5 elapsed time, 24-hour clock and calendar",
+        "description": "Class 5 time practice: elapsed time across a.m. and p.m., 24-hour clock changes, slow clocks and calendar weekdays. Worked example, answers and a printable worksheet.",
+        "example": {
+          "title": "Elapsed time across noon",
+          "question": "A ferry leaves at 10:40 a.m. and arrives at 2:15 p.m. How long is the journey?",
+          "steps": [
+            "10:40 a.m. to 12:00 noon is 1 hour 20 minutes.",
+            "12:00 noon to 2:15 p.m. is 2 hours 15 minutes.",
+            "Add the parts: 1 h 20 min + 2 h 15 min = 3 h 35 min."
+          ],
+          "answer": "The journey takes 3 hours 35 minutes."
+        },
+        "questions": [
+          {
+            "question": "A train leaves at 18:35. Write this time in 12-hour time with a.m. or p.m.",
+            "steps": [
+              "18:35 is after 12:00, so take away 12 from the hours: 18 − 12 = 6.",
+              "It is evening, so the time is p.m."
+            ],
+            "answer": "6:35 p.m."
+          },
+          {
+            "question": "A clock is 12 minutes slow and shows 9:50. What is the true time?",
+            "steps": [
+              "A slow clock shows too little time, so add the gap.",
+              "9:50 to 10:00 is 10 minutes, and 2 more minutes make 10:02."
+            ],
+            "answer": "The true time is 10:02."
+          },
+          {
+            "question": "A month begins on a Wednesday. What day of the week is the 20th of that month?",
+            "steps": [
+              "Wednesday falls on the 1st, 8th, 15th and 22nd.",
+              "The 20th is 2 days before the 22nd, so it is a Monday."
+            ],
+            "answer": "The 20th is a Monday."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "elapsed time",
@@ -2000,6 +2282,38 @@
         "I can check a budget after a discount."
       ],
       "source": "class-5/money",
+      "search": {
+        "title": "Class 5 budgets, discounts and best value questions",
+        "description": "Class 5 money problems: total a bill, find a missing price, compare best value and check a budget after a discount. Worked example, answers and a printable worksheet.",
+        "example": {
+          "title": "Find the sale price after 25% off",
+          "question": "A school bag costs Rs 840 and has 25% off. Kabir has Rs 700. Does he have enough money, and how much is left?",
+          "steps": [
+            "25% is 1/4. A quarter of 840 is 840 ÷ 4 = 210.",
+            "Take the discount off: 840 − 210 = 630.",
+            "630 is less than 700, so he has enough. 700 − 630 = 70."
+          ],
+          "answer": "The sale price is Rs 630. Kabir has enough and Rs 70 is left."
+        },
+        "questions": [
+          {
+            "question": "Shop A sells 4 notebooks for Rs 100. Shop B sells 6 notebooks for Rs 138. Which shop gives the better value for one notebook?",
+            "steps": [
+              "Shop A: 100 ÷ 4 = Rs 25 for one notebook.",
+              "Shop B: 138 ÷ 6 = Rs 23 for one notebook."
+            ],
+            "answer": "Shop B is better value. One notebook costs Rs 2 less there."
+          },
+          {
+            "question": "A receipt shows three items and a total of Rs 475. The notebook costs Rs 120 and the lunch box costs Rs 215. What does the third item cost?",
+            "steps": [
+              "Add the two known prices: 120 + 215 = 335.",
+              "Take that from the total: 475 − 335 = 140."
+            ],
+            "answer": "The third item costs Rs 140."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "budget",
@@ -2178,6 +2492,45 @@
         "I can find an average and check a chart statement."
       ],
       "source": "class-5/data",
+      "search": {
+        "title": "Class 5 averages, scaled charts and line graphs",
+        "description": "Class 5 data handling: read pictograph keys and unusual scales, find the mean, compare two charts and read a line graph. Worked answers and a printable worksheet.",
+        "example": {
+          "title": "Find the mean of four scores",
+          "question": "Priya scored 14, 18, 9 and 15 in four quizzes. What is her mean score?",
+          "steps": [
+            "Add all the scores: 14 + 18 + 9 + 15 = 56.",
+            "Divide by the number of scores, which is 4: 56 ÷ 4 = 14."
+          ],
+          "answer": "Her mean score is 14."
+        },
+        "questions": [
+          {
+            "question": "A pictograph key says each ● stands for 20 books. Monday has 6 symbols and Tuesday has 4. How many more books were borrowed on Monday?",
+            "steps": [
+              "Monday has 6 − 4 = 2 more symbols than Tuesday.",
+              "Each symbol is 20 books, so 2 × 20 = 40."
+            ],
+            "answer": "40 more books were borrowed on Monday."
+          },
+          {
+            "question": "The mean of three numbers is 12. Two of the numbers are 10 and 15. What is the third number?",
+            "steps": [
+              "Three numbers with a mean of 12 have a total of 3 × 12 = 36.",
+              "The two known numbers add to 25, so the third is 36 − 25 = 11."
+            ],
+            "answer": "The third number is 11."
+          },
+          {
+            "question": "A line graph shows a plant's height: 4 cm on Monday, 7 cm on Wednesday and 12 cm on Friday. Did it grow more from Monday to Wednesday or from Wednesday to Friday?",
+            "steps": [
+              "Monday to Wednesday: 7 − 4 = 3 cm.",
+              "Wednesday to Friday: 12 − 7 = 5 cm."
+            ],
+            "answer": "It grew more from Wednesday to Friday: 5 cm, compared with 3 cm."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "key",
@@ -2428,6 +2781,47 @@
         "I can order words by their logical meaning and find an exact embedded figure."
       ],
       "source": "class-5/reasoning",
+      "search": {
+        "title": "Class 5 reasoning questions: series, turns and mirrors",
+        "description": "Class 5 reasoning puzzles: letter series, directions and turns, counting combinations, mirror images and mirror clocks. Worked example, answers and a worksheet to print.",
+        "example": {
+          "title": "Find the next pair in a letter series",
+          "question": "What comes next in this series? CB, ED, GF, IH, ?",
+          "steps": [
+            "Look at the first letters: C, E, G, I. Each moves forward 2.",
+            "Look at the second letters: B, D, F, H. Each also moves forward 2.",
+            "The next pair is K and J."
+          ],
+          "answer": "The next pair is KJ."
+        },
+        "questions": [
+          {
+            "question": "A school bag comes in 5 colours and 3 sizes. How many different bags can you choose from if each bag has one colour and one size?",
+            "steps": [
+              "Each colour can go with each of the 3 sizes.",
+              "5 × 3 = 15."
+            ],
+            "answer": "There are 15 different bags."
+          },
+          {
+            "question": "A rover faces east. It moves forward 4 squares, turns right, moves forward 3 squares, turns right again and moves forward 4 squares. Where is it compared with its start?",
+            "steps": [
+              "Facing east, 4 squares forward puts it 4 squares east of the start.",
+              "Turning right from east faces south. 3 squares forward puts it 3 squares south.",
+              "Turning right from south faces west. 4 squares forward cancels the first 4 squares east."
+            ],
+            "answer": "It is 3 squares south of its start."
+          },
+          {
+            "question": "A mirror shows a clock that appears to read 3:00. What time is it really?",
+            "steps": [
+              "A mirror swaps left and right, so the hands appear flipped across the 12 to 6 line.",
+              "Subtract the mirror time from 12:00: 12:00 − 3:00 = 9:00."
+            ],
+            "answer": "The real time is 9:00."
+          }
+        ]
+      },
       "vocab": [
         {
           "term": "series",

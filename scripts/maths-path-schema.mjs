@@ -8,16 +8,17 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BANNED = /\b(IMO|SOF)\b/;
 const MAX_SENTENCE = 150;
 
-// Optional per-chapter search copy: a descriptive title and description, one worked example and 2 to 3 practice questions with answers.
-function searchProblems(where, classLabel, search, text, bad) {
+function searchProblems(where, classLabel, search, lesson, text, bad) {
   const w = `${where}.search`;
-  if (typeof search !== 'object' || search === null || Array.isArray(search)) return bad(w, 'must be an object with title, description, example and questions');
-  for (const key of Object.keys(search)) if (!['title', 'description', 'example', 'questions'].includes(key)) bad(w, `unknown field "${key}"`);
+  if (typeof search !== 'object' || search === null || Array.isArray(search)) return bad(w, lesson ? 'needs a title, description, worked example and practice questions' : 'needs a title and description');
+  const fields = lesson ? ['title', 'description', 'example', 'questions'] : ['title', 'description'];
+  for (const key of Object.keys(search)) if (!fields.includes(key)) bad(w, `unknown field "${key}"`);
   // The page title gets " | Otterly Games" appended and must stay within 80 characters.
-  if (text(`${w}.title`, search.title, { min: 20, max: 60 }) && !search.title.startsWith(classLabel)) bad(`${w}.title`, `must start with the class label "${classLabel}"`);
-  if (text(`${w}.description`, search.description, { min: 80, max: 170 }) && !search.description.startsWith(classLabel)) bad(`${w}.description`, `must start with the class label "${classLabel}"`);
+  if (text(`${w}.title`, search.title, { min: 20, max: 60 }) && !search.title.startsWith(`${classLabel} `)) bad(`${w}.title`, `must start with the class label "${classLabel}"`);
+  if (text(`${w}.description`, search.description, { min: 80, max: 170 }) && !search.description.startsWith(`${classLabel} `)) bad(`${w}.description`, `must start with the class label "${classLabel}"`);
+  if (!lesson) return;
   const worked = (at, item, { title = false } = {}) => {
-    if (typeof item !== 'object' || item === null) return bad(at, 'needs a question, steps and an answer');
+    if (typeof item !== 'object' || item === null || Array.isArray(item)) return bad(at, 'needs a question, steps and an answer');
     if (title) text(`${at}.title`, item.title, { max: 60 });
     text(`${at}.question`, item.question, { min: 10, max: 220 });
     text(`${at}.answer`, item.answer, { max: 160 });
@@ -54,6 +55,7 @@ export function dataProblems(data, { root } = {}) {
     seen.add(cls.id);
     for (const field of ['label', 'name', 'ages', 'blurb']) text(`${c}.${field}`, cls[field]);
     if (!Array.isArray(cls.chapters) || cls.chapters.length < 1) { bad(c, 'needs a chapters array'); continue; }
+    if (cls.live || cls.search !== undefined) searchProblems(c, cls.label, cls.search, false, text, bad);
     if (cls.live) {
       try { getGrade(cls.grade); } catch { bad(c, `live classes need "grade" to be a Space Academy grade id (got "${cls.grade}")`); }
     }
@@ -102,7 +104,7 @@ export function dataProblems(data, { root } = {}) {
         text(`${where}.parents.idea`, ch.parents.idea); text(`${where}.parents.slip`, ch.parents.slip);
         if (!ch.parents.tryAtHome?.steps?.length) bad(where, 'parents.tryAtHome needs a title and steps');
       }
-      if (ch.search !== undefined) searchProblems(where, cls.label, ch.search, text, bad);
+      searchProblems(where, cls.label, ch.search, true, text, bad);
     }
   }
   return out;

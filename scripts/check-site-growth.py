@@ -245,8 +245,9 @@ def run():
                         expect(page.locator("nav.nav [aria-current]")).to_have_attribute("href", expected_section)
                 if not javascript and route in ("/tools/", "/blog/"):
                     data = json.loads((ROOT / "_data" / ("tools.json" if route == "/tools/" else "blogs.json")).read_text(encoding="utf-8"))
+                    card = "main a.tools-card" if route == "/tools/" else "noscript a"
                     for item in data["tools" if route == "/tools/" else "posts"]:
-                        expect(page.locator(f'noscript a[href="{item["url"]}"]')).to_be_visible()
+                        expect(page.locator(f'{card}[href="{item["url"]}"]')).to_be_visible()
                 for href in page.locator("a[href]").evaluate_all("els => els.map(e => e.href)"):
                     parsed = urllib.parse.urlsplit(href)
                     if parsed.netloc == urllib.parse.urlsplit(base).netloc:
@@ -315,7 +316,7 @@ def run():
                 entries = [
                     ("/learn/telling-time.html", 3), ("/learn/times-tables.html", 3),
                     ("/learn/division.html", 3), ("/learn/spelling.html", 3),
-                    ("/learn/olympiad/", 2),
+                    ("/learn/maths/", 2),
                 ]
                 reached = []
                 for destination, screens in entries:

@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, realpathSync, existsSync, writeFileSync, lst
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderGames, validateGames } from './site-games.mjs';
+import { renderToolsCatalogue, toolGroupIds } from './site-tools.mjs';
 import { isLearnSeoRoute, seoProblems } from './maths-path-seo.mjs';
 import { redirects } from './maths-path-routes.mjs';
 
@@ -503,21 +504,13 @@ function registryItems(registry, key, inventory) {
   return [...items].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-function fallbackMarkup(kind, items, registry) {
-  if (kind === 'tools') {
-    const groups = [...new Set(items.map((t) => t.category))].map((category) => {
-      const cards = items.filter((t) => t.category === category).map((t) =>
-        `      <a href="${escapeHtml(t.url)}" class="tool-card--full"><span class="tool-emoji" aria-hidden="true">${escapeHtml(t.emoji)}</span><h3>${escapeHtml(t.title)}</h3><span class="age-badge">${escapeHtml(t.ageRange)}</span><p>${escapeHtml(t.fullDescription)}</p><span class="tool-cta">${escapeHtml(t.cta)}</span></a>`).join('\n');
-      return `  <div class="tools-category"><div class="tools-category-header"><h2>${escapeHtml(registry.categories[category].label)}</h2></div>\n    <div class="tools-grid--full">\n${cards}\n    </div>\n  </div>`;
-    }).join('\n');
-    return `<noscript>\n${groups}\n</noscript>`;
-  }
+function blogFallbackMarkup(items) {
   return '<noscript>\n  <div class="blog-grid">\n' + items.map((p) =>
     `    <a href="${escapeHtml(p.url)}" class="blog-card"><span class="blog-card-emoji" aria-hidden="true">${escapeHtml(p.emoji)}</span><div class="blog-card-body"><span class="blog-card-cat">${escapeHtml(p.category)}</span><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.excerpt)}</p><div class="blog-meta"><span>${escapeHtml(p.displayDate)}</span><span aria-hidden="true">·</span><span>${escapeHtml(p.readTime)}</span></div></div></a>`).join('\n') + '\n  </div>\n</noscript>';
 }
 
-function renderFallback(html, kind, items, registry, file) {
-  const name = `${kind}-fallback`;
+function renderBlogFallback(html, items, file) {
+  const name = 'blog-fallback';
   const existing = markerRange(html, name, file);
   const tokens = htmlTokens(html, file);
   const fallbacks = tokens.filter((t) => t.kind === 'open' && t.name === 'noscript' &&
@@ -526,7 +519,29 @@ function renderFallback(html, kind, items, registry, file) {
     throw new Error(`${file}: Expected one ${name} marker block or one legacy noscript listing`);
   }
   return applyEdits(html, [{ ...(existing || elementRange(tokens, fallbacks[0], html, file)),
-    text: block(name, fallbackMarkup(kind, items, registry)) }]);
+    text: block(name, blogFallbackMarkup(items)) }]);
+}
+
+// The Tools hub catalogue is plain HTML from _data\tools.json, so every card and jump-chip target exists without scripting.
+function renderToolsHub(html, tools, file) {
+  if (markerRange(html, 'tools-fallback', file)) {
+    throw new Error(`${file}: Replace the legacy og:tools-fallback block with an og:tools-catalogue marker pair; the hub catalogue is static HTML`);
+  }
+  const range = markerRange(html, 'tools-catalogue', file);
+  if (!range) throw new Error(`${file}: Expected one og:tools-catalogue:start/end marker pair`);
+  const output = applyEdits(html, [{ ...range, text: block('tools-catalogue', renderToolsCatalogue(tools)) }]);
+  const tokens = htmlTokens(output, file);
+  const groups = new Set(toolGroupIds(tools));
+  for (const nav of tokens.filter((t) => t.kind === 'open' && t.name === 'nav' && hasClass(t, 'tools-jump'))) {
+    const { start, end } = elementRange(tokens, nav, output, file);
+    for (const link of tokens.filter((t) => t.kind === 'open' && t.name === 'a' && t.start > start && t.end < end)) {
+      const href = attr(link, 'href') ?? '';
+      if (!href.startsWith('#') || !groups.has(href.slice(1))) {
+        throw problem(file, output, link.start, `Tools jump link "${href}" must target a rendered tools group (${[...groups].join(', ')})`);
+      }
+    }
+  }
+  return output;
 }
 
 function updateToolCounts(html, tools, origin, isHub, file) {
@@ -627,7 +642,7 @@ function renderEditorialAd(html, page, templates, editorialRoutes, origin, file)
   return ensureDeferredScript(html, base, file, '/js/web-game-ads.js');
 }
 
-export function transformPublicPage(html, page, { templates, origin, tools = [], toolRegistry, blogs = [], games, editorialRoutes }, file = fileForRoute(page.route)) {
+export function transformPublicPage(html, page, { templates, origin, tools = [], blogs = [], games, editorialRoutes }, file = fileForRoute(page.route)) {
   const policy = stripPublicPolicy(html, { file, base: origin + page.route });
   let output = canonicalMetadata(policy.html, page, origin, file);
   output = renderShell(output, page, templates, file);
@@ -638,8 +653,8 @@ export function transformPublicPage(html, page, { templates, origin, tools = [],
     if (!games || !['/', '/play/'].includes(page.route)) throw new Error(`${file}: A game catalogue needs its registry and a supported hub route`);
     output = applyEdits(output, [{ ...catalogue, text: block('game-catalogue', renderGames(games, origin)) }]);
   } else if (['/play/', '/Arcade/'].includes(page.route)) output = renderArcadeCards(output, templates, file);
-  if (page.route === '/tools/') output = renderFallback(output, 'tools', tools, toolRegistry, file);
-  if (page.route === '/blog/') output = renderFallback(output, 'blog', blogs, null, file);
+  if (page.route === '/tools/') output = renderToolsHub(output, tools, file);
+  if (page.route === '/blog/') output = renderBlogFallback(output, blogs, file);
   output = updateToolCounts(output, tools, origin, page.route === '/tools/', file);
   output = renderEditorialAd(output, page, templates, editorialRoutes, origin, file);
   output = rewriteKnownAssets(output);
@@ -727,7 +742,7 @@ export function buildSite({ root = resolve(dirname(fileURLToPath(import.meta.url
       const file = fileForRoute(page.route).split('/').join(sep);
       try {
         const before = safeRead(file);
-        const transformed = transformPublicPage(before, page, { templates, origin: inventory.origin, tools, toolRegistry, blogs, games, editorialRoutes }, file);
+        const transformed = transformPublicPage(before, page, { templates, origin: inventory.origin, tools, blogs, games, editorialRoutes }, file);
         for (const [key, seen] of [['title', seenTitles], ['description', seenDescriptions]]) {
           const value = transformed.metadata[key].replace(/\s+/g, ' ').toLowerCase();
           if (seen.has(value)) result.errors.push(`${file}: Duplicate public ${key} (also ${seen.get(value)})`);

@@ -53,7 +53,7 @@ it does **not** run this script automatically. Keep the root `.nojekyll` so
   provide `<main id="main-content">`, a unique title and description, and a
   self-referencing canonical. Add the route to the public inventory.
 - Add tools/posts to `_data\tools.json` or `_data\blogs.json` as well. The build
-  regenerates the hub noscript fallbacks, tool counts and tools `ItemList`, and
+  regenerates the Tools catalogue, counts and `ItemList`, and the blog's noscript list. It
   fails if the registries and public detail routes disagree.
 - New blog routes also belong in `_data\web-ads.json` under
   `placements.blogArticleEnd.paths`. Its disabled placement registry must match
@@ -114,7 +114,7 @@ classroom guidance without creating learner accounts or collecting progress.
 The hub and the four skill pages use Theme B (`css\tokens.css` + `css\learn.css`,
 scoped under `.learn-page`); the hub routes each skill as Learn → Try → Play, and
 spelling honestly has no game (Spelling Bee is the practice). The tools hub
-(`js\tools-hub.js`, grouped by skill from `_data\tools.json`), every tool page
+(`scripts\site-tools.mjs`, grouped from `_data\tools.json` at build time), every tool page
 and the worksheet builder use Theme B via `css\tools.css`; the legacy widget and
 print styles (`css\style.css`, `css\worksheet-builder.css`) still apply. The
 Parents page uses Theme B via `css\parents.css` and `js\parents.js`: a contents

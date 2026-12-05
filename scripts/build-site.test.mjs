@@ -10,6 +10,7 @@ import {
   stripPublicPolicy, transformArchive, transformPublicPage, validateInventory, validateRobots, validateTemplates,
 } from './build-site.mjs';
 import { academyPages, buildAcademy } from './build-space-academy.mjs';
+import { renderToolsCatalogue, toolGroups } from './site-tools.mjs';
 
 const origin = 'https://otterlygames.com';
 const templates = {
@@ -415,7 +416,7 @@ test('generates matching tools/blog fallback links, text, static counts and Item
   ] };
   const pages = ['/', '/tools/', ...tools.tools.map((item) => item.url), '/blog/', ...blogs.posts.map((item) => item.url)];
   const files = {
-    [join('tools', 'index.html')]: html('<h1>Tools</h1><span data-tool-count>99</span><noscript><a href="/tools/old.html">Old</a></noscript>', { title: 'Tools' }),
+    [join('tools', 'index.html')]: html('<h1>Tools</h1><nav class="tools-jump"><a href="#more">More</a></nav><span data-tool-count>99</span><!-- og:tools-catalogue:start --><a href="/tools/old.html">Old</a><!-- og:tools-catalogue:end -->', { title: 'Tools' }),
     [join('blog', 'index.html')]: html('<h1>Blog</h1><noscript><a href="/blog/old.html">Old</a></noscript>', { title: 'Blog' }),
   };
   for (const item of [...tools.tools, ...blogs.posts]) files[item.url.slice(1).split('/').join('\\')] = html('<main><h1>Detail</h1></main>', { title: `Detail ${item.url}` });
@@ -424,11 +425,13 @@ test('generates matching tools/blog fallback links, text, static counts and Item
   assert.deepEqual(result.errors, []);
   const toolHub = f.read(join('tools', 'index.html'));
   const blogHub = f.read(join('blog', 'index.html'));
-  assert.match(toolHub, /<!-- og:tools-fallback:start -->/);
+  assert.match(toolHub, /<!-- og:tools-catalogue:start -->/);
   assert.match(toolHub, /data-tool-count>2<\/span>/);
   assert.match(toolHub, /One &amp; Two/);
   assert.match(toolHub, /Try &lt;3 sums/);
   assert.match(toolHub, /"numberOfItems":2/);
+  assert.equal(open(toolHub, 'noscript').length, 0);
+  assert.deepEqual(open(toolHub, 'a').filter((a) => /class="tools-card[ "]/.test(a.raw)).map((a) => /href="([^"]+)"/.exec(a.raw)[1]), ['/tools/one.html', '/tools/two.html']);
   assert.doesNotMatch(toolHub + blogHub, /href="\/(?:tools|blog)\/old\.html"/);
   assert.ok(blogHub.indexOf('Read second') < blogHub.indexOf('Read first'));
   assert.equal(open(blogHub, 'noscript').length, 1);
@@ -438,6 +441,55 @@ test('generates matching tools/blog fallback links, text, static counts and Item
   const stale = buildSite({ root: f.root });
   assert.deepEqual(stale.errors, []);
   assert.ok(stale.changes.some((c) => c.file === join('tools', 'index.html')));
+});
+
+test('renders the Tools hub as static groups: registry order, duo pairing, featured card and a group for any other tool', () => {
+  const tool = (id, extra = {}) => ({
+    id, url: `/tools/${id ?? 'anon'}.html`, title: `Tool ${id}`, fullDescription: `About ${id}`, description: 'short', category: 'math',
+    ageRange: 'Ages 5–8', emoji: 'x', cta: 'Open it \u2192', ...extra,
+  });
+  const registry = [tool('worksheet-builder'), tool('spelling-bee'), tool('multiplication-practice'), tool('hour-hand'), tool('constructor'), tool(undefined, { url: '/tools/anon.html', title: '<b>Anon</b>' })];
+  const groups = toolGroups(registry);
+  assert.deepEqual(groups.map((g) => g.spec.id), ['time', 'times-tables', 'spelling', 'printables', 'more']);
+  assert.equal(groups.reduce((n, g) => n + g.tools.length, 0), registry.length);
+  assert.deepEqual(groups[4].tools.map((x) => x.url), ['/tools/constructor.html', '/tools/anon.html']);
+  const out = renderToolsCatalogue(registry);
+  for (const id of ['time', 'times-tables', 'spelling', 'printables', 'more']) {
+    assert.match(out, new RegExp(`<section class="tools-group tools-accent-\\w+" id="${id}" aria-labelledby="${id}-title">`));
+    assert.match(out, new RegExp(`<h2 id="${id}-title">`));
+  }
+  assert.match(out, /<div class="tools-duo">\s*<section[^>]+id="spelling"[\s\S]+id="printables"[\s\S]+<\/div>\s*<section[^>]+id="more"/);
+  assert.equal((out.match(/tools-card--feature/g) ?? []).length, 1);
+  assert.match(out, /class="tools-card tools-card--feature" href="\/tools\/multiplication-practice\.html"/);
+  assert.match(out, /<span class="tools-cta">Open it<svg/);
+  assert.match(out, /<strong>Best for: <\/strong>reading o\u2019clock times/);
+  assert.match(out, /#i-compass/);
+  assert.match(out, /&lt;b&gt;Anon&lt;\/b&gt;/);
+  assert.doesNotMatch(out, /<b>|<script|\bfunction\b/);
+  assert.equal((out.match(/<a class="tools-card[ "]/g) ?? []).length, registry.length);
+  assert.equal(renderToolsCatalogue([]), '');
+});
+
+test('the Tools hub build rejects a missing catalogue marker, a legacy fallback block and jump chips without a rendered group', (t) => {
+  const tools = {
+    categories: { math: { label: 'Math', order: 1 } },
+    tools: [{ id: 'hour-hand', url: '/tools/hour-hand.html', title: 'Hour Hand', fullDescription: 'Read the hour', category: 'math', ageRange: 'Ages 4–6', emoji: 'h', cta: 'Learn \u2192', order: 1 }],
+  };
+  const hub = (body) => html(`<h1>Tools</h1>${body}`, { title: 'Tools' });
+  const pages = ['/', '/tools/', '/tools/hour-hand.html'];
+  const detail = { [join('tools', 'hour-hand.html')]: html('<main><h1>Detail</h1></main>', { title: 'Detail' }) };
+  const build = (body) => {
+    const f = fixture(t, { pages, tools, files: { ...detail, [join('tools', 'index.html')]: hub(body) } });
+    return { f, result: buildSite({ root: f.root, write: true }) };
+  };
+  const marked = '<!-- og:tools-catalogue:start --><!-- og:tools-catalogue:end -->';
+  const good = build(`<nav class="tools-jump"><a href="#time">Time</a></nav>${marked}`);
+  assert.deepEqual(good.result.errors, []);
+  assert.match(good.f.read(join('tools', 'index.html')), /id="time" aria-labelledby="time-title"/);
+  assert.match(build(`<nav class="tools-jump"><a href="#spelling">Spelling</a></nav>${marked}`).result.errors.join('\n'), /Tools jump link "#spelling" must target a rendered tools group \(time\)/);
+  assert.match(build(`<nav class="tools-jump"><a href="/tools/">Tools</a></nav>${marked}`).result.errors.join('\n'), /Tools jump link "\/tools\/"/);
+  assert.match(build('<noscript><a href="/tools/hour-hand.html">Hour</a></noscript>').result.errors.join('\n'), /Expected one og:tools-catalogue:start\/end marker pair/);
+  assert.match(build('<!-- og:tools-fallback:start --><noscript></noscript><!-- og:tools-fallback:end -->').result.errors.join('\n'), /legacy og:tools-fallback block/);
 });
 
 test('website checks ignore checkout line endings without hiding shared-content drift or rewriting files', (t) => {

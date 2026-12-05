@@ -4,6 +4,10 @@
   "name": "Pre-primary 1",
   "ages": "Ages 3 to 4",
   "blurb": "Counting, shapes and sorting.",
+  "search": {
+    "title": "PP1 maths for ages 3 to 4: counting, shapes, patterns",
+    "description": "PP1 maths lessons for ages 3 to 4: counting, comparing, shapes, sorting, position words and patterns. Each lesson has a worked example, practice and a free worksheet."
+  },
   "live": true,
   "grade": "pp1",
   "chapters": [
@@ -17,6 +21,38 @@
         "I can find the next number."
       ],
       "source": "pp1/counting",
+      "search": {
+        "title": "PP1 maths counting objects worksheet with answers",
+        "description": "PP1 counting worksheet and practice: touch each object once, say the last number to tell how many, and find the next number. Includes a worked example and printable page.",
+        "example": {
+          "title": "Count the apples in a bowl",
+          "question": "A bowl has 4 apples. Touch each apple once and count out loud. How many apples are in the bowl?",
+          "steps": [
+            "Touch the first apple and say 1. Touch the next apple and say 2, then 3, then 4.",
+            "Touch every apple only once, so none is missed or counted twice.",
+            "The last number you say tells how many: 4."
+          ],
+          "answer": "There are 4 apples."
+        },
+        "questions": [
+          {
+            "question": "You are counting out loud: 1, 2, 3, 4, 5, 6, 7. What number comes next?",
+            "steps": [
+              "Say the numbers in order: 1, 2, 3, 4, 5, 6, 7.",
+              "The next number after 7 is 8."
+            ],
+            "answer": "8 comes next."
+          },
+          {
+            "question": "Take exactly 5 buttons from a pile. Say a number for each button as you pick it up. When do you stop?",
+            "steps": [
+              "Pick up one button and say 1. Pick up another and say 2, then 3, then 4, then 5.",
+              "Stop when you say 5. The group in your hand now matches the number 5."
+            ],
+            "answer": "Stop when you say 5, because you have 5 buttons."
+          }
+        ]
+      },
       "vocab": [
         { "term": "count", "meaning": "Say one number for each thing you touch." },
         { "term": "how many", "meaning": "The last number you say tells how many." },
@@ -101,6 +137,46 @@
         "I can compare weight and how full a jar is."
       ],
       "source": "pp1/comparing",
+      "search": {
+        "title": "PP1 maths more, less and same worksheet",
+        "description": "PP1 comparing worksheet: say which group has more or fewer, when two groups are the same, and which thing is taller or heavier. Print it free and check the answers.",
+        "example": {
+          "title": "Which plate has more grapes?",
+          "question": "Plate A has 5 grapes. Plate B has 3 grapes. Which plate has more grapes, and which plate has fewer?",
+          "steps": [
+            "Count plate A: 1, 2, 3, 4, 5. Count plate B: 1, 2, 3.",
+            "Pair one grape from A with one grape from B. Plate B runs out first.",
+            "Plate A has 2 grapes left over, so it has more."
+          ],
+          "answer": "Plate A has more grapes. Plate B has fewer."
+        },
+        "questions": [
+          {
+            "question": "Anya has 4 stickers and Ben has 4 stickers. Does Anya have more, fewer or the same number of stickers as Ben?",
+            "steps": [
+              "Count Anya's stickers: 4. Count Ben's stickers: 4.",
+              "Both groups have 4, and nothing is left over."
+            ],
+            "answer": "They have the same number."
+          },
+          {
+            "question": "One tower has 6 blocks and another tower has 2 blocks. The blocks are all the same size. Which tower is taller?",
+            "steps": [
+              "Equal blocks stack the same height each.",
+              "6 blocks reach higher than 2 blocks."
+            ],
+            "answer": "The tower of 6 blocks is taller."
+          },
+          {
+            "question": "A rock sits on one side of a balance and a feather sits on the other side. Which side goes down?",
+            "steps": [
+              "The heavier side of a balance goes down.",
+              "A rock is heavy and a feather is light."
+            ],
+            "answer": "The rock side goes down."
+          }
+        ]
+      },
       "vocab": [
         { "term": "more", "meaning": "A bigger group. It has extra things." },
         { "term": "fewer", "meaning": "A smaller group. It has less things." },
@@ -194,6 +270,38 @@
         "I can find a shape in a picture."
       ],
       "source": "pp1/shapes",
+      "search": {
+        "title": "PP1 maths shapes worksheet: circle, square, triangle",
+        "description": "PP1 shapes worksheet for ages 3 to 4: name a circle, square and triangle, match the same shape and count corners. Worked example, practice questions and answers.",
+        "example": {
+          "title": "Count the corners of a triangle",
+          "question": "A triangle has 3 straight sides. Touch each corner of a triangle and count. How many corners does it have?",
+          "steps": [
+            "A corner is a pointy place where two sides meet.",
+            "Touch one corner and say 1. Go round: 2, then 3.",
+            "You are back at the start, so there are no more corners."
+          ],
+          "answer": "A triangle has 3 corners."
+        },
+        "questions": [
+          {
+            "question": "Which shape has no corners: a circle, a square or a triangle?",
+            "steps": [
+              "A square has 4 corners and a triangle has 3 corners.",
+              "A circle is round all the way, so it has no corners."
+            ],
+            "answer": "The circle has no corners."
+          },
+          {
+            "question": "A basket has a red square, a blue circle and a green square. Which two shapes are the same shape?",
+            "steps": [
+              "Match by shape, not by colour.",
+              "The red one and the green one both have 4 straight sides and 4 corners."
+            ],
+            "answer": "The red square and the green square."
+          }
+        ]
+      },
       "vocab": [
         { "term": "circle", "meaning": "A round shape with no corners." },
         { "term": "square", "meaning": "4 straight sides the same. 4 corners." },
@@ -289,6 +397,38 @@
         "I can count just one group."
       ],
       "source": "pp1/sorting",
+      "search": {
+        "title": "PP1 maths sorting worksheet: groups and odd one out",
+        "description": "PP1 sorting worksheet: put things that are alike in one group, find the odd one out and count just one group. Work through the example, then print the free page.",
+        "example": {
+          "title": "Sort the fruit by colour",
+          "question": "A basket has 2 red apples, 3 yellow bananas and 1 red strawberry. Put the red fruit together. How many red fruits are there?",
+          "steps": [
+            "Look for the colour red only. The bananas are yellow, so leave them out.",
+            "Put the 2 red apples and the red strawberry in one group.",
+            "Count the red group: 1, 2, 3."
+          ],
+          "answer": "There are 3 red fruits."
+        },
+        "questions": [
+          {
+            "question": "Which is the odd one out: a banana, an apple, a pear or a toy car?",
+            "steps": [
+              "Banana, apple and pear are all fruit that you can eat.",
+              "The toy car is not a fruit. It is different from the others."
+            ],
+            "answer": "The toy car is the odd one out."
+          },
+          {
+            "question": "Sort a dog, a cat, a car, a cow and a bus. Put the animals in one box. How many things go in the animal box?",
+            "steps": [
+              "The dog, the cat and the cow are animals. The car and the bus go in the other box.",
+              "Count the animal box: 1, 2, 3."
+            ],
+            "answer": "3 things go in the animal box."
+          }
+        ]
+      },
       "vocab": [
         { "term": "sort", "meaning": "Put things that are alike in the same place." },
         { "term": "same", "meaning": "Alike in one way, like colour." },
@@ -371,6 +511,45 @@
         "I can find a place in a row."
       ],
       "source": "pp1/position",
+      "search": {
+        "title": "PP1 maths position words: in, out, above, below",
+        "description": "PP1 position words worksheet: use in, out, above and below, and find first, last and a place in a row with toys. Step-by-step answers and a free printable page.",
+        "example": {
+          "title": "Find the 3rd toy in a row",
+          "question": "Five toys stand in a row from the left: car, bear, drum, kite, duck. Which toy is 3rd?",
+          "steps": [
+            "Start at the left end of the row. The car is 1st.",
+            "Move along one toy at a time: the bear is 2nd and the drum is 3rd."
+          ],
+          "answer": "The drum is 3rd."
+        },
+        "questions": [
+          {
+            "question": "A ball is lifted out of a bowl and put on the floor. Is the ball in the bowl or out of the bowl?",
+            "steps": [
+              "In means inside the bowl. Out means not inside it.",
+              "The ball was lifted away from the bowl, so it is not inside."
+            ],
+            "answer": "The ball is out of the bowl."
+          },
+          {
+            "question": "A kite flies high over a tree. Is the kite above the tree or below the tree?",
+            "steps": [
+              "Above means higher up. Below means lower down.",
+              "The kite is higher than the tree."
+            ],
+            "answer": "The kite is above the tree."
+          },
+          {
+            "question": "Four toys stand in a row from the left: cow, sheep, pig, horse. Which toy is first and which toy is last?",
+            "steps": [
+              "First is at the start of the row, on the left. The cow is there.",
+              "Last is at the end of the row. After the horse there are no more toys."
+            ],
+            "answer": "The cow is first and the horse is last."
+          }
+        ]
+      },
       "vocab": [
         { "term": "in", "meaning": "Inside something, like a ball in a bowl." },
         { "term": "out", "meaning": "Outside something, not inside it." },
@@ -465,6 +644,46 @@
         "I can notice how a pattern grows."
       ],
       "source": "pp1/patterns",
+      "search": {
+        "title": "PP1 maths patterns worksheet: what comes next?",
+        "description": "PP1 patterns worksheet: say a repeating group out loud, find what comes next, fill a missing picture and see a pattern grow. Worked example, practice and answers.",
+        "example": {
+          "title": "Finish the bead pattern",
+          "question": "Beads on a string go: red, blue, red, blue, red. What colour bead comes next?",
+          "steps": [
+            "Say the pattern out loud: red, blue, red, blue, red.",
+            "The group red, blue keeps repeating. The last bead was red.",
+            "After red in the group comes blue."
+          ],
+          "answer": "A blue bead comes next."
+        },
+        "questions": [
+          {
+            "question": "A table is set: cup, cup, plate, cup, cup, plate, cup, cup. What comes next?",
+            "steps": [
+              "The repeating group is cup, cup, plate.",
+              "The last group so far has cup, cup. The plate comes next."
+            ],
+            "answer": "A plate comes next."
+          },
+          {
+            "question": "A row goes: cat, dog, cat, ?, cat, dog. What picture is missing at the question mark?",
+            "steps": [
+              "The group cat, dog repeats.",
+              "Say it: cat, dog, cat, dog, cat, dog. The gap is the second dog."
+            ],
+            "answer": "A dog is missing."
+          },
+          {
+            "question": "Tower 1 has 1 block, Tower 2 has 2 blocks and Tower 3 has 3 blocks. How many blocks does Tower 4 have?",
+            "steps": [
+              "Each tower has 1 more block than the one before.",
+              "Tower 3 has 3 blocks. 3 and 1 more is 4."
+            ],
+            "answer": "Tower 4 has 4 blocks."
+          }
+        ]
+      },
       "vocab": [
         { "term": "pattern", "meaning": "Pictures that repeat again and again." },
         { "term": "next", "meaning": "The one that comes after." },
