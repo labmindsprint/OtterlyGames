@@ -154,21 +154,23 @@ async function checkIt(page) {
 async function stepWidgets(page) {
   const practice = $('[data-mp-practice]', page);
   const print = $('[data-mp-print]', page);
+  const pending = [];
   const fail = (root, what) => { if (root) root.innerHTML = `<p class="mp-alert" role="alert"><strong>${what} could not load.</strong> Reload the page and try again. If it keeps happening, your browser may be blocking scripts.</p>`; };
   if (practice) {
-    import('./practice.mjs').then(({ mountPractice }) => mountPractice(practice, { grade: practice.dataset.grade, chapter: practice.dataset.source }))
-      .catch((error) => { fail(practice, 'Practice'); console.error(error); });
+    pending.push(import('./practice.mjs').then(({ mountPractice }) => mountPractice(practice, { grade: practice.dataset.grade, chapter: practice.dataset.source }))
+      .catch((error) => { fail(practice, 'Practice'); console.error(error); }));
   }
   if (print) {
-    import('./print.mjs').then(({ mountPrint }) => mountPrint(print, {
+    pending.push(import('./print.mjs').then(({ mountPrint }) => mountPrint(print, {
       grade: print.dataset.grade, chapter: print.dataset.source, classLabel: print.dataset.classLabel, title: print.dataset.title,
       builderHref: print.dataset.builder, progress, classId: page.dataset.class, chapterId: page.dataset.chapter,
-    })).catch((error) => { fail(print, 'The worksheet'); console.error(error); });
+    })).catch((error) => { fail(print, 'The worksheet'); console.error(error); }));
     const printed = $('[data-mp-printed]', page);
     const showPrinted = () => { if (printed && !progress.problem && progress.get(page.dataset.class, page.dataset.chapter).printed) printed.hidden = false; };
     showPrinted();
     print.addEventListener('click', (event) => { if (event.target.closest('[data-ws-print]')) showPrinted(); });
   }
+  await Promise.all(pending);
 }
 
 function chapterPage(page) {
@@ -180,7 +182,21 @@ function chapterPage(page) {
   }
   seeIt(page);
   if (specs.length) tryIt(page, specs);
-  stepWidgets(page);
+  const widgetsReady = stepWidgets(page);
+  if (location.hash === '#print-it' && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    const arrival = new AbortController();
+    const cancelArrival = () => arrival.abort();
+    for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+      window.addEventListener(event, cancelArrival, { passive: true, signal: arrival.signal });
+    }
+    // Widget content above the worksheet changes height after the native fragment jump.
+    widgetsReady.then(() => document.fonts.ready).then(() => {
+      if (!arrival.signal.aborted && location.hash === '#print-it') {
+        $('#print-it', page)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      cancelArrival();
+    });
+  }
   checkIt(page).catch((error) => {
     const root = $('[data-mp-check]', page);
     if (root) root.innerHTML = '<p class="mp-alert" role="alert"><strong>The check could not load.</strong> Reload the page and try again. If it keeps happening, your browser may be blocking scripts.</p>';

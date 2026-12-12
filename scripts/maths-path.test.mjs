@@ -91,8 +91,6 @@ test('readiness copy follows the data and game links make no chapter or level pr
   const learn = readFileSync(join(root, 'learn', 'index.html'), 'utf8');
   for (const text of [hub, learn]) assert.doesNotMatch(text, /Class 1 is ready now|will open one at a time|added one at a time/);
   assert.match(hub, new RegExp(`All ${data.classes.length} classes, PP1 to Class 5, are ready with 59 chapters`));
-  assert.match(hub, /open any chapter/);
-  for (const cls of live) assert.match(mathsPages(data).find((p) => p.route === classRoute(cls)).html, /open any chapter/);
   assert.match(learn, /All 7 classes, PP1 to Class 5, are ready with 59 chapters/);
   const chapters = mathsPages(data).filter((p) => /^\/learn\/maths\/[^/]+\/[^/]+\/$/.test(p.route));
   assert.equal(chapters.length, 59);
@@ -282,6 +280,21 @@ test('every live class and lesson exposes the authored search promise and exampl
         assert.ok(answers[index][1].includes(question.answer), `${route} missing the static answer to question ${index + 1}`);
       }
       assert.match(html, /href="#print-it">Printable worksheet/, route);
+    }
+  }
+});
+
+test('the hub and class maps link every lesson, with worksheet shortcuts on the class maps', () => {
+  const pages = new Map(mathsPages(data).map(({ route, html }) => [route, html]));
+  const hub = pages.get('/learn/maths/');
+  for (const cls of live) {
+    const map = pages.get(classRoute(cls));
+    for (const chapter of cls.chapters) {
+      const lesson = chapterRoute(cls, chapter);
+      assert.ok(hub.includes(`href="${lesson}"`), `${lesson} is not linked from the hub`);
+      assert.ok(map.includes(`href="${lesson}" data-mp-chapter-link="${chapter.id}"`), lesson);
+      assert.ok(map.includes(`href="${lesson}#print-it"`), `${lesson} has no direct worksheet link`);
+      assert.match(pages.get(lesson), /<section[^>]*id="print-it"/, lesson);
     }
   }
 });

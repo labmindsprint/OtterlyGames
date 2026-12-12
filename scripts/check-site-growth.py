@@ -362,6 +362,79 @@ def run():
         for size in [(1366, 768), (390, 844)]:
             record(f"learn-hub-journey-{size[0]}x{size[1]}", lambda s=size: learn_hub_journey(s))
 
+        def maths_path_worksheet_journey(size):
+            with feature_page(size) as page:
+                page.add_init_script("window.printCalls = 0; window.print = () => window.printCalls++;")
+                for cls, lesson in [("class-2", "geometry"), ("class-4", "money")]:
+                    class_path = f"/learn/maths/{cls}/"
+                    lesson_path = f"{class_path}{lesson}/"
+                    page.goto(base + class_path)
+                    expect(page.locator(f'main a[href="{lesson_path}"]')).to_be_visible()
+                    link = page.locator(f'main a[href="{lesson_path}#print-it"]')
+                    link.focus()
+                    link.press("Enter")
+                    page.wait_for_url(base + lesson_path + "#print-it")
+                    step = page.locator("#print-it")
+                    expect(step.get_by_role("article", name="Worksheet preview")).to_be_visible()
+                    page.evaluate("document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))")
+                    assert page.evaluate("""() => {
+                      const heading = document.querySelector('#print-it h2').getBoundingClientRect();
+                      const nav = document.querySelector('nav.nav').getBoundingClientRect();
+                      return heading.top >= nav.bottom - 2 && heading.bottom < innerHeight;
+                    }"""), f"Worksheet heading should clear the sticky nav on {lesson_path}"
+                    step.get_by_label("Add an answer key page").check()
+                    expect(step.get_by_role("article", name="Answer key")).to_be_visible()
+                    step.get_by_role("button", name="Print this worksheet").click()
+                    assert page.evaluate("window.printCalls") == 1
+                return {"classMapToWorksheet": True, "answerKey": True, "print": True}
+
+        def maths_path_worksheet_scroll_cancel():
+            with feature_page((390, 844)) as page:
+                pending = []
+                page.route("**/js/maths-path/print.mjs", lambda route: pending.append(route))
+                page.goto(base + "/learn/maths/class-2/geometry/#print-it")
+                page.wait_for_function("""() => {
+                  const step = document.querySelector('#print-it');
+                  return step.getBoundingClientRect().top < innerHeight;
+                }""")
+                assert len(pending) == 1, "The worksheet module should still be held"
+                page.keyboard.press("Control+Home")
+                page.wait_for_function("() => scrollY === 0")
+                pending[0].continue_()
+                expect(page.get_by_role("article", name="Worksheet preview")).to_be_visible()
+                page.evaluate("document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))")
+                assert page.evaluate("scrollY") == 0, "Mounting the worksheet should not override keyboard navigation"
+                return {"preservedUserScroll": True}
+
+        def am_pm_practice_journey(size):
+            with feature_page(size) as page:
+                page.goto(base + "/tools/am-pm.html")
+                slider = page.get_by_role("slider")
+                expect(slider).to_have_accessible_name(re.compile(r"\S"))
+                slider.focus()
+                slider.press("Home")
+                expect(page.locator("#timeDisplay")).to_have_text("12:00")
+                expect(page.locator("#ampmBadge")).to_have_text("AM")
+                expect(slider).to_have_attribute("aria-valuetext", re.compile("^12 AM,"))
+                for _ in range(12):
+                    slider.press("ArrowRight")
+                expect(page.locator("#timeDisplay")).to_have_text("12:00")
+                expect(page.locator("#ampmBadge")).to_have_text("PM")
+                expect(slider).to_have_attribute("aria-valuetext", re.compile("^12 PM,"))
+                slider.press("End")
+                expect(page.locator("#timeDisplay")).to_have_text("11:00")
+                expect(page.locator("#ampmBadge")).to_have_text("PM")
+                expect(slider).to_have_attribute("aria-valuetext", re.compile("^11 PM,"))
+                expect(page.locator(".slider-labels span").last).to_have_text("11 PM")
+                page.locator('main a[href="/blog/am-and-pm-explained-for-kids.html"]').first.click()
+                page.wait_for_url(base + "/blog/am-and-pm-explained-for-kids.html")
+                return {"midnight": True, "noon": True, "endOfSlider": True, "explainer": True}
+
+        for size in [(1366, 768), (390, 844)]:
+            record(f"maths-path-worksheet-{size[0]}x{size[1]}", lambda s=size: maths_path_worksheet_journey(s))
+            record(f"am-pm-practice-{size[0]}x{size[1]}", lambda s=size: am_pm_practice_journey(s))
+        record("maths-path-worksheet-scroll-cancel", maths_path_worksheet_scroll_cancel)
+
         def catalogue_filters(route, size):
             with feature_page(size) as page:
                 page.goto(base + route)

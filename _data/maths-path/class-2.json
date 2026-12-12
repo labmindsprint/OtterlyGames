@@ -5,8 +5,8 @@
   "ages": "Ages 6 to 7",
   "blurb": "Hundreds, equal groups, lines and data.",
   "search": {
-    "title": "Class 2 maths lessons, practice and printable worksheets",
-    "description": "Class 2 maths for ages 6 to 7: three-digit numbers, adding and subtracting, equal groups, shapes, measures, time, money and data. Every lesson has a printable worksheet."
+    "title": "Class 2 Maths Worksheets and Lessons",
+    "description": "Class 2 maths worksheets and lessons for ages 6 to 7. Choose three-digit numbers, equal groups, lines and shapes, measurement, time, money or data."
   },
   "live": true,
   "grade": "class-2",
@@ -800,7 +800,7 @@
       ],
       "source": "class-2/geometry",
       "search": {
-        "title": "Class 2 lines, shapes and solids worksheet with answers",
+        "title": "Class 2 Lines, Shapes and Solids Worksheet",
         "description": "Class 2 lines, shapes and solids: a worked example, practice questions with answers and a free printable worksheet with an optional answer key.",
         "example": {
           "title": "Count the sides and corners",
@@ -856,7 +856,7 @@
         },
         {
           "term": "mirror line",
-          "meaning": "A line down the middle. Both halves match."
+          "meaning": "A line you can fold along so the two halves match exactly. It can run up and down, across or diagonally."
         }
       ],
       "see": [
@@ -979,11 +979,12 @@
           }
         },
         {
-          "title": "Roll or slide?",
+          "title": "Roll, slide or stack?",
           "art": "think",
           "text": [
             "A sphere rolls in every direction because it is curved all over.",
-            "A cube has flat faces, so it slides and stacks well."
+            "A cube has flat faces, so it slides and stacks well.",
+            "A cylinder can roll on its curved side. Stand it on a flat circular face and it can stack."
           ],
           "widget": {
             "w": "sorter",
@@ -1001,7 +1002,7 @@
                 }
               ],
               "bins": [],
-              "caption": "Curved solids roll. Flat faces slide and stack."
+              "caption": "A sphere can roll. A cube can slide."
             }
           }
         },

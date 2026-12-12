@@ -118,7 +118,7 @@ function hubPage(data, origin) {
       return `<li data-mp-row data-mp-title="${e(chapter.title)}" data-mp-live="${Boolean(cls.live)}">${link}${status}</li>`;
     }).join('');
     return `<section class="mp-card mp-classcard${cls.live ? ' is-live' : ''}" id="${cls.id}" aria-labelledby="h-${cls.id}">
-        <div class="mp-classhead"><h3 id="h-${cls.id}"><a href="${classRoute(cls)}">${e(cls.label)}</a></h3><p class="mp-ages">${e(cls.ages)}</p></div>
+        <div class="mp-classhead"><h3 id="h-${cls.id}"><a href="${classRoute(cls)}">${e(cls.label)}</a></h3><p class="mp-ages">${cls.name !== cls.label ? `${e(cls.name)} &middot; ` : ''}${e(cls.ages)}</p></div>
         <p>${e(cls.blurb)}</p>
         <p class="mp-count">${cls.live ? `<span data-mp-count="${cls.id}">0 of ${cls.chapters.length} passed</span>` : '<span>Lessons coming</span>'}</p>
         <ol class="mp-chapterlist">${items}</ol>
@@ -127,8 +127,9 @@ function hubPage(data, origin) {
   }).join('\n      ');
   const inner = `    <header class="mp-hero">
       ${ringo('cheer', 128, 'Ringo the otter cheering')}
-      <div><p class="mp-eyebrow">Otterly Maths Path</p><h1>Learn maths one small step at a time</h1>
-      <p class="mp-lead">Pick your class. Each chapter has five steps: see it, try it, practise it, print it, check it. Follow the order or open any chapter.</p>
+      <div><p class="mp-eyebrow">Otterly Maths Path</p>
+      <h1>Free Maths Lessons and Printable Worksheets, PP1 to Class 5</h1>
+      <p class="mp-lead">From pre-primary (PP1 and PP2, ages 3 to 5) to Class 5 (ages 9 to 10). Choose a class to open a lesson or go straight to its printable worksheet. Follow the suggested order or choose any topic.</p>
       <p class="mp-fine" data-mp-total>Progress is saved on this device only.</p></div>
     </header>
     <h2 class="mp-h2">All ${data.classes.length} classes, ${total} chapters</h2>
@@ -141,7 +142,7 @@ function hubPage(data, origin) {
     <section class="mp-card" aria-labelledby="saved"><h2 id="saved">How progress is saved</h2>
       <p>Your passes and printed sheets are saved on this device only, in your browser's local storage. There are no accounts, no cookies, no ads and no tracking. If you clear your browser data, your progress is removed. A different browser or device starts fresh.</p></section>`;
   return shell({
-    title: 'Otterly Maths Path: free maths lessons from PP1 to Class 5',
+    title: 'Free Maths Lessons and Printable Worksheets',
     description: `A free step-by-step maths path from PP1 to Class 5. Each chapter has short lessons, hands-on practice, a printable worksheet and a 5-question check. ${readiness(data).short}`,
     route: HUB, origin, kind: 'hub', trail: [{ label: 'Home', route: '/' }, { label: 'Learn', route: '/learn/' }, { label: 'Maths Path', route: HUB }], inner,
     ld: [{
@@ -156,7 +157,9 @@ function classPage(data, cls, origin) {
     const outcomes = `<ul class="mp-outcomes">${chapter.outcomes.map((o) => `<li>${e(o)}</li>`).join('')}</ul>`;
     if (cls.live) {
       return `<li class="mp-row" data-mp-row data-mp-title="${e(chapter.title)}" data-mp-live="true"><span class="mp-num" aria-hidden="true">${index + 1}</span>
-        <div class="mp-rowbody"><h3><a href="${chapterRoute(cls, chapter)}" data-mp-chapter-link="${chapter.id}">${e(chapter.title)}</a></h3><p>${e(chapter.tagline)}</p>${outcomes}</div>
+        <div class="mp-rowbody"><h3><a href="${chapterRoute(cls, chapter)}" data-mp-chapter-link="${chapter.id}">${e(chapter.title)}</a></h3>
+        <p>${e(chapter.tagline)}</p>${outcomes}
+        <p class="mp-actions mp-rowlinks"><a class="mp-btn mp-btn--ghost" href="${chapterRoute(cls, chapter)}#print-it">Printable worksheet<span class="sr-only"> for ${e(chapter.title)}</span></a></p></div>
         <span class="mp-status" data-mp-status="${cls.id}/${chapter.id}">Not started</span></li>`;
     }
     const src = sourceChapter(cls, chapter);
@@ -168,10 +171,10 @@ function classPage(data, cls, origin) {
   const live = cls.live;
   const inner = `    <header class="mp-hero">
       ${ringo(live ? 'happy' : 'think', 112)}
-      <div><p class="mp-eyebrow">Maths Path &middot; ${e(cls.ages)}</p><h1>${e(cls.name)} maths</h1>
-      <p class="mp-lead">${live ? `${e(cls.blurb)} Start at the beginning or open any chapter for the topic you need.` : `${e(cls.blurb)} These lessons are still being written. Here is the plan.`}</p>
+      <div><p class="mp-eyebrow">Maths Path &middot; ${e(cls.ages)}</p><h1>${live ? `${e(cls.name)} maths lessons and worksheets` : `${e(cls.name)} maths`}</h1>
+      <p class="mp-lead">${live ? `${e(cls.blurb)} Open any topic or choose Printable worksheet to go straight to the print step.` : `${e(cls.blurb)} These lessons are still being written. Here is the plan.`}</p>
       ${live ? `<p class="mp-fine"><span data-mp-count="${cls.id}">0 of ${cls.chapters.length} passed</span></p>
-      <p class="mp-fine">Every chapter has a free printable worksheet (step 4).${hasPaper(cls) ? ` Jump to the <a href="#paper-${cls.id}">Olympiad-style paper</a> or` : ' Or'} <a href="${GAMES['space-academy'].url}">play Space Academy</a>.</p>` : '<p class="mp-fine">Lesson coming: nothing here is playable yet.</p>'}</div>
+      <p class="mp-fine">${hasPaper(cls) ? `Jump to the <a href="#paper-${cls.id}">Olympiad-style paper</a> or <a href="${GAMES['space-academy'].url}">play Space Academy</a>.` : `<a href="${GAMES['space-academy'].url}">Play Space Academy</a> for more practice.`}</p>` : '<p class="mp-fine">Lesson coming: nothing here is playable yet.</p>'}</div>
     </header>
     <section aria-labelledby="map"><h2 id="map" class="mp-h2">${e(cls.label)} chapters in order</h2>
     <ol class="mp-map">

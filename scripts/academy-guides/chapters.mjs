@@ -120,7 +120,7 @@ export const CHAPTER_GUIDES = {
     tryAtHome: { title: "Rule machine", steps: ["Pick a rule, such as double it and add 2.", "Say a number and let your child say the output.", "Write 4 pairs of in and out numbers.", "Swap roles and guess the rule from the pairs."] }
   },
   'class-2/geometry': {
-    idea: "Shapes hide inside other shapes, so count carefully. A solid has corners, edges and faces. A cube has 8 corners, so 5 cubes have 40. Counting in a system helps find all of them.",
+    idea: "Shapes hide inside other shapes, so count carefully. Solids have different features: a cylinder has two flat circular faces and a curved side, while a cube has 8 corners. Five cubes have 40 corners altogether.",
     slip: "Children often count only the small shapes and miss bigger ones. Count by size: small first, then pairs, then the whole. Keep a tally.",
     tryAtHome: { title: "Hidden triangles", steps: ["Draw a big triangle and split it with two lines.", "Count the small triangles.", "Count the larger triangles made from two or more parts.", "Add them all and recount in a different order."] }
   },

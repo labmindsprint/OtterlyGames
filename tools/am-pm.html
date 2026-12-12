@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AM and PM Lesson — Morning vs Afternoon for Kids</title>
-  <meta name="description" content="Interactive AM and PM lesson for kids. Slide through a full day and see which activities happen in AM (morning) and PM (afternoon/evening).">
+  <title>AM and PM 24-Hour Day Slider for Kids</title>
+  <meta name="description" content="Drag an interactive 24-hour day slider to see AM and PM change from midnight through noon to 11 PM. Free, keyboard-friendly tool for kids.">
   <meta name="keywords" content="AM PM lesson for kids, learn AM PM, morning afternoon evening clock, what is AM PM, telling time AM PM, 12 hour clock for kids">
   <link rel="canonical" href="https://otterlygames.com/tools/am-pm.html">
-  <meta property="og:title" content="AM and PM Lesson — Morning vs Afternoon for Kids">
-  <meta property="og:description" content="Slide through a full day and see what AM and PM mean. Interactive visual lesson — no quiz.">
+  <meta property="og:title" content="AM and PM 24-Hour Day Slider for Kids">
+  <meta property="og:description" content="Slide from midnight to 11 PM and see what AM and PM mean. Interactive visual lesson — no quiz.">
   <meta property="og:image" content="https://otterlygames.com/images/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AM and PM Lesson — Morning vs Afternoon for Kids">
+  <meta name="twitter:title" content="AM and PM 24-Hour Day Slider for Kids">
   <meta name="twitter:description" content="Learn AM and PM by exploring a visual day timeline. Free, interactive, no signup.">
   <meta name="twitter:image" content="https://otterlygames.com/images/og-default.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AM and PM Lesson","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://otterlygames.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://otterlygames.com/tools/"},{"@type":"ListItem","position":3,"name":"AM and PM Lesson"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AM and PM 24-Hour Day Slider","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://otterlygames.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://otterlygames.com/tools/"},{"@type":"ListItem","position":3,"name":"AM and PM 24-Hour Day Slider"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does AM stand for?","acceptedAnswer":{"@type":"Answer","text":"AM stands for 'ante meridiem', meaning 'before midday'. In 12-hour notation, AM begins at midnight and runs until just before noon."}},{"@type":"Question","name":"What does PM stand for?","acceptedAnswer":{"@type":"Answer","text":"PM stands for 'post meridiem', meaning 'after midday'. In 12-hour notation, PM begins at noon and runs until just before midnight."}},{"@type":"Question","name":"Why is 12:00 noon PM and not AM?","acceptedAnswer":{"@type":"Answer","text":"By convention, noon is written 12:00 PM and midnight is written 12:00 AM. Writing 'noon' or 'midnight' can make a schedule clearer. Clock noon is not necessarily the exact moment the sun is highest at your location."}}]}</script>
   <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
@@ -32,10 +32,6 @@
     .hero{padding:6.5rem 1.5rem 2rem;text-align:center;background:linear-gradient(180deg,rgba(26,26,46,.5) 0%,var(--db) 100%)}
     .hero h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;margin-bottom:.6rem}.hero p{font-size:1rem;color:var(--t2);max-width:560px;margin:0 auto}
     .main{flex:1;max-width:550px;margin:0 auto;padding:2rem 1.5rem 3rem;width:100%}
-    .lesson-box{background:var(--ds);border:1px solid var(--dbr);border-radius:.75rem;padding:1.2rem;margin-bottom:1.5rem;text-align:center}
-    .lesson-box h3{font-size:1rem;margin-bottom:.3rem;color:var(--pa)}.lesson-box p{font-size:.85rem;color:var(--t2);line-height:1.5}
-
-    /* Day scene */
     .day-scene{position:relative;width:100%;height:200px;border-radius:1.5rem;overflow:hidden;margin-bottom:1.5rem;transition:background 0.8s}
     .scene-sky{position:absolute;inset:0;transition:background 0.8s}
     .scene-ground{position:absolute;bottom:0;left:0;right:0;height:40px;transition:background 0.8s}
@@ -53,6 +49,7 @@
     input[type="range"]{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;outline:none;transition:background 0.5s}
     input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;cursor:grab;border:3px solid white;transition:background 0.3s}
     input[type="range"]:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(1.15)}
+    input[type="range"]:focus-visible{outline:3px solid var(--pa,#c4b5fd);outline-offset:6px}
     .slider-labels{display:flex;justify-content:space-between;margin-top:.5rem;font-size:.7rem;color:var(--t2);font-weight:600}
     .hint{font-size:.82rem;color:var(--t2);margin-top:1rem;opacity:.7}
 
@@ -106,33 +103,13 @@
     <div class="tools-head-inner">
       <nav class="tools-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">AM &amp; PM</li></ol></nav>
       <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-sun-moon"></use></svg>Telling the time · Ages 5–8</p>
-      <h1><span class="gt">AM</span> and <span class="gt">PM</span></h1>
-      <p class="tools-lead">Slide through a full day and see when it's morning, afternoon, and night!</p>
+      <h1><span class="gt">AM</span> and <span class="gt">PM</span> Interactive 24-Hour Day Slider</h1>
+      <p class="tools-lead">Drag the slider through all 24 hours to see when it is AM or PM, and what happens in the morning, afternoon and night.</p>
       <p class="tools-note"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-lightbulb"></use></svg><span><strong>For parents:</strong> slide to a time and ask what your child usually does then. Linking times to daily routine helps the words stick.</span></p>
     </div>
   </header>
 
   <div class="main">
-    <div class="lesson-box">
-      <h3>📖 What do AM and PM mean?</h3>
-      <p><strong style="color:var(--pb)">AM</strong> = from midnight to noon (sleeping → morning → school). <strong style="color:var(--pk)">PM</strong> = from noon to midnight (afternoon → evening → bedtime). Each one lasts <strong style="color:var(--pa)">12 hours</strong>!</p>
-    </div>
-
-    <div class="steps">
-      <div class="step">
-        <span class="step-num">1</span>
-        <div class="step-text"><strong>AM starts at midnight</strong> — 12:00 AM is the very middle of the night. Then 1 AM, 2 AM... until noon.</div>
-      </div>
-      <div class="step">
-        <span class="step-num">2</span>
-        <div class="step-text"><strong>PM starts at noon</strong> — 12:00 PM is lunchtime. Then 1 PM, 2 PM... until midnight.</div>
-      </div>
-      <div class="step">
-        <span class="step-num">3</span>
-        <div class="step-text"><strong>The clock goes around twice</strong> — Once for AM (12 hours) and once for PM (12 hours) = 24 hours in a day!</div>
-      </div>
-    </div>
-
     <!-- Visual day scene -->
     <div class="day-scene" id="dayScene">
       <div class="scene-sky" id="sceneSky"></div>
@@ -149,12 +126,27 @@
       <div class="ampm-badge" id="ampmBadge">AM</div>
       <div class="period-text" id="periodText">Early Morning</div>
       <div class="slider-wrap">
-        <input type="range" id="timeSlider" min="0" max="23" value="6" step="1">
-        <div class="slider-labels">
-          <span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span>
+        <input type="range" id="timeSlider" min="0" max="23" value="6" step="1" aria-label="Hour of the day, 12 AM to 11 PM" aria-valuetext="6 AM">
+        <div class="slider-labels" aria-hidden="true">
+          <span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span>
         </div>
       </div>
-      <p class="hint">👆 Slide to travel through the day</p>
+      <p class="hint">👆 Slide, or use the arrow keys, to travel through the day</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-text"><strong>AM starts at midnight</strong> — 12:00 AM is the very middle of the night. Then 1 AM, 2 AM... until noon.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-text"><strong>PM starts at noon</strong> — 12:00 PM is lunchtime. Then 1 PM, 2 PM... until midnight.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-text"><strong>The clock goes around twice</strong> — Once for AM (12 hours) and once for PM (12 hours) = 24 hours in a day! Need more detail? Read <a href="/blog/am-and-pm-explained-for-kids.html" style="color:var(--pa)">AM and PM explained for kids</a>.</div>
+      </div>
     </div>
 
     <!-- AM/PM comparison -->
@@ -195,7 +187,7 @@
 
     <h2 style="font-family:'Nunito',sans-serif;font-size:1.4rem;font-weight:800;color:#f0f0f8;margin-bottom:.6rem">Why the 12-Hour Clock Is Tricky</h2>
     <p style="color:#9898b0;font-size:.92rem;line-height:1.7;margin-bottom:.5rem">The 12-hour clock is the standard in everyday life in many countries, but it introduces two complications for young learners. First, the same number (like 7) means different things depending on whether it's AM or PM. Second, the transition points — 12:00 noon is PM, not AM, and 12:00 midnight is AM, not PM — break the pattern children expect.</p>
-    <p style="color:#9898b0;font-size:.92rem;line-height:1.7;margin-bottom:1.5rem">Our interactive slider above helps children visualise the full 24-hour cycle as a continuous journey from midnight through morning, afternoon, evening, and back to midnight. The changing sky, sun position, and daily activities make the abstract concept of AM and PM concrete and memorable.</p>
+    <p style="color:#9898b0;font-size:.92rem;line-height:1.7;margin-bottom:1.5rem">Our interactive slider above helps children visualise the full 24-hour cycle as a continuous journey from midnight through morning, afternoon, evening, and on to 11 PM. The changing sky, sun position, and daily activities make the abstract concept of AM and PM concrete and memorable.</p>
 
     <h2 style="font-family:'Nunito',sans-serif;font-size:1.4rem;font-weight:800;color:#f0f0f8;margin-bottom:.6rem">Tips for Parents</h2>
     <p style="color:#9898b0;font-size:.92rem;line-height:1.7;margin-bottom:.5rem"><strong style="color:#f0f0f8">Use real-life moments:</strong> When you glance at the clock, say "It's 4 PM — that's the afternoon" or "It's 8 AM — morning time!" Consistent labelling throughout the day builds familiarity naturally.</p>
@@ -275,8 +267,7 @@
       const displayHour = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
       const ampm = isAM ? 'AM' : 'PM';
       const act = activities[hour];
-
-      // Time display
+      slider.setAttribute('aria-valuetext', `${displayHour} ${ampm}, ${act.text}`);
       document.getElementById('timeDisplay').textContent = `${displayHour}:00`;
       document.getElementById('timeDisplay').style.color = isAM ? '#93c5fd' : '#f9a8d4';
 

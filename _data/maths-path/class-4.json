@@ -5,8 +5,8 @@
   "ages": "Ages 8 to 9",
   "blurb": "Bigger numbers, area, symmetry and budgets.",
   "search": {
-    "title": "Class 4 maths lessons and printable worksheets",
-    "description": "Class 4 maths for ages 8 to 9: bigger numbers, multiplication, fractions, area, time, money, data and reasoning. Each lesson has practice, a worksheet and a check."
+    "title": "Class 4 Maths Worksheets and Lessons",
+    "description": "Class 4 maths worksheets and lessons for ages 8 to 9. Choose multiplication, equivalent fractions, area and perimeter, symmetry, or bills and change."
   },
   "chapters": [
     {
@@ -1519,7 +1519,7 @@
       ],
       "source": "class-4/money",
       "search": {
-        "title": "Class 4 bills and change questions with worksheet",
+        "title": "Class 4 Bills and Change Worksheet",
         "description": "Class 4 bills and change: a worked example, practice questions with answers and a free printable worksheet with an optional answer key. Rupees and paise.",
         "example": {
           "title": "Meena pays for school supplies",

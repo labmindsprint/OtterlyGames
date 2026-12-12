@@ -60,14 +60,19 @@
 .mp-num { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--purple); font-weight: 800; }
 .mp-rowbody { min-width: 0; }
 .mp-rowbody h3 { margin: 0 0 var(--s-1); font-family: var(--font-head); font-size: 1.2rem; }
+.mp-rowbody h3 a { display: flex; align-items: center; min-height: var(--tap); margin-block: -9px; }
 .mp-rowbody p { margin: 0 0 var(--s-2); color: var(--text-2); }
 .mp-outcomes { margin: var(--s-2) 0 0; padding-left: 1.2em; color: var(--text); }
+.mp-rowlinks { margin-top: var(--s-3); gap: var(--s-2); }
+.mp-rowlinks .mp-btn { padding-inline: var(--s-3); }
 
 /* Chapter */
 .mp-steps ol { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: 0; }
 .mp-steps a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-4); border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line-strong); text-decoration: none; font-weight: 700; color: var(--text); }
 .mp-steps a:hover { background: var(--surface-3); }
 .mp-step { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); margin-top: var(--s-5); scroll-margin-top: var(--s-5); }
+.mp-step[id] { scroll-margin-top: calc(var(--nav-height, 72px) + var(--s-3)); }
+html:has(body[data-mp="chapter"] #print-it:target) { scroll-behavior: auto; }
 .mp-step > h2 { font-family: var(--font-head); font-size: var(--fs-h3); margin: 0 0 var(--s-3); display: flex; gap: var(--s-3); align-items: center; }
 .mp-step > h2:focus { outline: none; }
 .mp-stepno { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--amber); color: var(--text-on-accent); font-size: 1rem; flex: none; }
