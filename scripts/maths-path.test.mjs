@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildMathsPath, loadData, mathsPages, redirectPages, redirects, classRoute, chapterRoute } from './build-maths-path.mjs';
 import { ARCHIVE_ROUTES, htmlTokens } from './build-site.mjs';
 import { WIDGETS } from '../js/maths-path/widgets.mjs';
+import { mountLessonCheck } from '../js/maths-path/check.mjs';
 import { createProgress, PASS_MARK, CHECK_LENGTH, KEY } from '../js/maths-path/progress.mjs';
 import { createMission } from '../js/space-academy/questions.mjs';
 import { getChapter, getGrade } from '../js/space-academy/curriculum.mjs';
@@ -135,6 +136,87 @@ function memoryStorage({ failSet = false } = {}) {
   const map = new Map();
   return { getItem: (k) => map.get(k) ?? null, removeItem: (k) => map.delete(k), setItem(k, v) { if (failSet) throw new Error('quota'); map.set(k, v); } };
 }
+
+function lessonCheck(cls, chapter, storage) {
+  const html = readFileSync(join(root, ...chapterRoute(cls, chapter).slice(1).split('/'), 'index.html'), 'utf8');
+  const lesson = html.match(/<div data-mp-chapter [^>]+>/)[0];
+  const dataset = Object.fromEntries([...lesson.matchAll(/data-([\w-]+)="([^"]*)"/g)]
+    .map(([, key, value]) => [key.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), value]));
+  const card = html.match(/<div [^>]*data-mp-next[^>]*>[\s\S]*?<\/div>/)[0];
+  const completion = { hidden: /<span data-mp-complete hidden>/.test(card) };
+  const keepGoing = { hidden: /<span data-mp-keep-going hidden>/.test(card) };
+  const notice = {
+    hidden: /data-mp-next hidden/.test(card),
+    querySelector: (selector) => ({ '[data-mp-complete]': completion, '[data-mp-keep-going]': keepGoing })[selector],
+  };
+  const clicks = new Map();
+  const bind = (selector) => ({ addEventListener: (_, click) => clicks.set(selector, click), focus() {} });
+  const quiz = {
+    innerHTML: '',
+    querySelector: bind,
+    querySelectorAll: () => [...quiz.innerHTML.matchAll(/data-i="(\d+)"/g)]
+      .map(([, i]) => ({ dataset: { i }, ...bind(i) })),
+  };
+  const page = { dataset, querySelector: (selector) => selector === '[data-mp-next]' ? notice : null };
+  const check = mountLessonCheck(page, quiz, createProgress(storage));
+  return {
+    notice, completion, keepGoing, quiz,
+    pass() {
+      clicks.get('[data-start]')();
+      const { grade, source = dataset.chapter } = dataset;
+      const { questions } = createMission({ grade, chapter: source, level: 1, seed: check.seedUsed() });
+      for (const q of questions.slice(0, CHECK_LENGTH)) clicks.get(String(q.correctIndex))();
+    },
+  };
+}
+
+test('going directly to the final lesson is not class completion; all passes count in any order and survive reload', () => {
+  const cls = live.find((item) => item.id === 'pp1');
+  const store = memoryStorage();
+  const order = [...cls.chapters].reverse();
+  for (const [i, chapter] of order.entries()) {
+    const lesson = lessonCheck(cls, chapter, store);
+    assert.ok(lesson.notice.hidden, 'no pre-existing pass for this lesson');
+    lesson.pass();
+    assert.match(lesson.quiz.innerHTML, /You passed: 5 out of 5!/);
+    assert.ok(!lesson.notice.hidden, 'a saved chapter pass is visible');
+    assert.equal(lesson.completion.hidden, i !== order.length - 1);
+    if (i === 0) {
+      const reloaded = lessonCheck(cls, chapter, store);
+      assert.equal(reloaded.notice.hidden, false);
+      assert.equal(reloaded.completion.hidden, true, 'the final lesson alone still does not complete the class');
+      assert.equal(reloaded.keepGoing.hidden, false);
+    }
+  }
+  const complete = lessonCheck(cls, order[0], store);
+  assert.equal(complete.notice.hidden, false);
+  assert.equal(complete.completion.hidden, false);
+  assert.equal(complete.keepGoing.hidden, true);
+});
+
+test('an unsaved quiz pass cannot announce class completion', () => {
+  const cls = live.find((item) => item.id === 'pp1');
+  const store = memoryStorage();
+  const progress = createProgress(store);
+  for (const chapter of cls.chapters.slice(0, -1)) progress.recordCheck(cls.id, chapter.id, PASS_MARK);
+  const final = cls.chapters.at(-1);
+  const quota = lessonCheck(cls, final, { ...store, setItem(key, value) {
+    if (key === KEY) throw new Error('quota');
+    store.setItem(key, value);
+  } });
+  quota.pass();
+  assert.match(quota.quiz.innerHTML, /You passed: 5 out of 5!/);
+  assert.match(quota.quiz.innerHTML, /Could not save your result/);
+  assert.equal(quota.notice.hidden, true);
+  assert.equal(quota.completion.hidden, true);
+  assert.equal(lessonCheck(cls, final, store).notice.hidden, true);
+
+  const blocked = lessonCheck(cls, final, null);
+  assert.match(blocked.quiz.innerHTML, /open any chapter/);
+  blocked.pass();
+  assert.match(blocked.quiz.innerHTML, /This result was not saved/);
+  assert.equal(blocked.notice.hidden, true);
+});
 
 test('progress passes at 4/5, keeps the best score, and reports storage failures instead of hiding them', () => {
   const store = memoryStorage();
@@ -338,6 +420,23 @@ test('the inventory sync keeps the committed block and the learn class picker is
   assert.equal(syncInventoryText(text, mathsPages(data).map((p) => p.route)), text);
   assert.ok(syncInventoryText(text, ['/learn/maths/', '/learn/maths/x/']).includes('"/learn/maths/x/"'));
   assert.ok(readFileSync(join(root, 'learn', 'index.html'), 'utf8').replaceAll('\r\n', '\n').includes(pickList(data)));
+});
+
+test('inventory sync preserves known freshness only for routes it keeps', () => {
+  const text = [
+    '{ "pages": [',
+    '    { "route": "/learn/maths/", "lastmod": "2026-12-05" },',
+    '    { "route": "/learn/maths/retired/", "lastmod": "2026-11-30" },',
+    '    { "route": "/blog/" }',
+    '] }',
+  ].join('\r\n');
+  const result = syncInventoryText(text, ['/learn/maths/', '/learn/maths/new/']);
+  assert.deepEqual(JSON.parse(result).pages, [
+    { route: '/learn/maths/', lastmod: '2026-12-05' },
+    { route: '/learn/maths/new/' },
+    { route: '/blog/' },
+  ]);
+  assert.equal(result.replaceAll('\r\n', '').includes('\n'), false);
 });
 
 test('every widget renders without undefined values and the new manipulatives ship a working sample', () => {

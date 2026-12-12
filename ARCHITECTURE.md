@@ -334,7 +334,8 @@ honest "Lesson coming" plan instead of chapter pages.
 - **Privacy.** Progress (passes, best score, printed sheets) is kept only in
   `localStorage` under `otterly.mathsPath.v1`. There are no accounts, cookies,
   analytics, ads or third-party requests; a test enforces this. Storage
-  failures are reported on the page.
+  failures are reported on the page. Chapters remain open in any order. The
+  completion notice requires a saved pass for every chapter in the class.
 - **SEO.** Every page has a canonical URL, Open Graph and Twitter tags (image
   `images\maths-path\og-maths-path.png`, 1200x630) and BreadcrumbList JSON-LD;
   hub and classes add CollectionPage/ItemList, chapters add LearningResource.

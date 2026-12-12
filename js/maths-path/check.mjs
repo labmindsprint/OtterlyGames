@@ -17,7 +17,7 @@ export function mountCheck(root, { classId, grade, chapter, source = chapter, pr
 
   function intro() {
     const warn = !progress.saves
-      ? '<p class="mp-alert" role="alert"><strong>Your browser is not letting this page save.</strong> You can still take the check, but your pass will not be remembered and the next chapter will not unlock by itself.</p>' : '';
+      ? '<p class="mp-alert" role="alert"><strong>Your browser is not letting this page save.</strong> You can still take the check and open any chapter, but your pass will not be remembered.</p>' : '';
     root.innerHTML = `<div class="mp-check-card">${warn}<p>Five questions. Get ${PASS_MARK} right to pass. You can try again with new questions.</p>` +
       (progress.saves
         ? '<button type="button" class="mp-btn mp-btn--primary" data-start>Start the check</button>'
@@ -68,4 +68,29 @@ export function mountCheck(root, { classId, grade, chapter, source = chapter, pr
 
   intro();
   return { start, seedUsed: () => seed };
+}
+
+export function mountLessonCheck(page, root, progress) {
+  const { class: classId, grade, chapter, source, requiredChapters = '' } = page.dataset;
+  const required = requiredChapters.split(' ').filter(Boolean);
+  const notice = page.querySelector('[data-mp-next]');
+  const completion = notice?.querySelector('[data-mp-complete]');
+  const keepGoing = notice?.querySelector('[data-mp-keep-going]');
+
+  function showSavedPass() {
+    if (!notice || !completion || !keepGoing) return;
+    const saved = progress.all();
+    const passed = (id) => saved[`${classId}/${id}`]?.passed === true;
+    if (!passed(chapter)) return;
+    const complete = required.includes(chapter) && required.every(passed);
+    keepGoing.hidden = complete;
+    completion.hidden = !complete;
+    notice.hidden = false;
+  }
+
+  showSavedPass();
+  return mountCheck(root, {
+    classId, grade, chapter, source, progress,
+    onResult: ({ passed, saved }) => { if (passed && saved) showSavedPass(); },
+  });
 }

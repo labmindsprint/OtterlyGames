@@ -254,7 +254,7 @@ function chapterPage(data, cls, chapter, origin) {
       ${found.quick}</div>
     </header>
     <nav class="mp-steps" aria-label="Lesson steps"><ol>${STEPS.map(([id, label]) => `<li><a href="#${id}">${label}</a></li>`).join('')}</ol></nav>
-    <div data-mp-chapter data-class="${cls.id}" data-chapter="${chapter.id}" data-grade="${src.grade}"${src.chapterId !== chapter.id ? ` data-source="${src.chapterId}"` : ''}${prev ? ` data-prev="${prev.id}"` : ''}>
+    <div data-mp-chapter data-class="${cls.id}" data-chapter="${chapter.id}" data-grade="${src.grade}" data-required-chapters="${cls.chapters.map((item) => item.id).join(' ')}"${src.chapterId !== chapter.id ? ` data-source="${src.chapterId}"` : ''}${prev ? ` data-prev="${prev.id}"` : ''}>
       ${prev ? `<p class="mp-note" data-mp-prereq hidden>This chapter works best after <a href="${chapterRoute(cls, prev)}">${e(prev.title)}</a>. You can still look around, or <a href="#check-it">jump to the check</a>.</p>` : ''}
       <section class="mp-card mp-goals" aria-labelledby="goals"><h2 id="goals">By the end I can&hellip;</h2><ul class="mp-outcomes">${chapter.outcomes.map((o) => `<li>${e(o)}</li>`).join('')}</ul></section>
       ${found.example}
@@ -285,7 +285,7 @@ function chapterPage(data, cls, chapter, origin) {
       <section class="mp-step" id="check-it" aria-labelledby="check-h"><h2 id="check-h" tabindex="-1"><span class="mp-stepno">5</span> Check it</h2>
         <p>Five questions from the same question maker as Space Academy. Answer 4 or more correctly to pass.</p>
         <div class="mp-check" data-mp-check><p class="mp-note">The check needs JavaScript. Turn it on in your browser to take it.</p></div>
-        <div class="mp-card mp-next" data-mp-next hidden><p><strong>Chapter passed.</strong> ${next ? `Next: <a href="${chapterRoute(cls, next)}">${e(next.title)}</a>` : `You finished ${e(cls.label)}!${finish ? ` <a href="${finish.href}">${e(finish.label)}</a>.` : ''}`}</p></div>
+        <div class="mp-card mp-next" data-mp-next hidden><p><strong>Chapter passed.</strong> <span data-mp-keep-going>${next ? `Next: <a href="${chapterRoute(cls, next)}">${e(next.title)}</a>` : `<a href="${classRoute(cls)}">Back to ${e(cls.label)} map</a>`}</span><span data-mp-complete hidden>You finished ${e(cls.label)}!${finish ? ` <a href="${finish.href}">${e(finish.label)}</a>.` : ''}</span></p></div>
       </section>
       <section class="mp-card mp-parents" aria-labelledby="parents-h"><h2 id="parents-h">For parents</h2>
         <h3>What your child learns</h3><p>${e(guide.idea)}</p>
@@ -348,7 +348,7 @@ ${GENERATED}
 
 const fileFor = (root, route) => join(root, ...route.slice(1).split('/'), ...(route.endsWith('/') ? ['index.html'] : []));
 
-const ROUTE_LINE = /^    \{ "route": "\/learn\/maths\/[^"]*" \},?\r?\n/gm;
+const ROUTE_LINE = /^(    \{ "route": "(\/learn\/maths\/[^"]*)"[^\r\n]*\}),?\r?\n/gm;
 
 // Rewrites the contiguous /learn/maths/ block of _data/public-pages.json so it matches the generated pages.
 export function syncInventoryText(text, routes) {
@@ -356,8 +356,12 @@ export function syncInventoryText(text, routes) {
   if (!lines.length) throw new Error('_data/public-pages.json needs at least one /learn/maths/ entry to anchor the Maths Path block.');
   const start = lines[0].index;
   const end = lines.at(-1).index + lines.at(-1)[0].length;
+  if (end - start !== lines.reduce((length, [line]) => length + line.length, 0)) {
+    throw new Error('_data/public-pages.json needs one contiguous Maths Path block.');
+  }
+  const existing = new Map(lines.map(([, entry, route]) => [route, entry]));
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
-  const block = routes.map((route) => `    { "route": "${route}" },${eol}`).join('');
+  const block = routes.map((route) => `${existing.get(route) ?? `    { "route": "${route}" }`},${eol}`).join('');
   return text.slice(0, start) + block + text.slice(end);
 }
 

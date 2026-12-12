@@ -147,16 +147,8 @@ function tryIt(page, specs) {
 async function checkIt(page) {
   const root = $('[data-mp-check]', page);
   if (!root) return;
-  const { mountCheck } = await import('./check.mjs');
-  mountCheck(root, {
-    classId: page.dataset.class, grade: page.dataset.grade, chapter: page.dataset.chapter, source: page.dataset.source || page.dataset.chapter, progress,
-    onResult: ({ passed }) => { if (passed) unlockNotice(page); },
-  });
-}
-
-function unlockNotice(page) {
-  const slot = $('[data-mp-next]', page);
-  if (slot) slot.hidden = false;
+  const { mountLessonCheck } = await import('./check.mjs');
+  mountLessonCheck(page, root, progress);
 }
 
 async function stepWidgets(page) {
@@ -181,13 +173,11 @@ async function stepWidgets(page) {
 
 function chapterPage(page) {
   const specs = JSON.parse(document.getElementById('mp-activities')?.textContent ?? '[]');
-  const entry = progress.get(page.dataset.class, page.dataset.chapter);
   const prev = page.dataset.prev;
   if (prev && !progress.get(page.dataset.class, prev).passed) {
     const note = $('[data-mp-prereq]', page);
     if (note) note.hidden = false;
   }
-  if (entry.passed) unlockNotice(page);
   seeIt(page);
   if (specs.length) tryIt(page, specs);
   stepWidgets(page);
